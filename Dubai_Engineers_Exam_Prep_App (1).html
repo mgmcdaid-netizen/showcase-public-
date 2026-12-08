@@ -1,0 +1,3136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>DM &amp; RAK Civil Engineering Exam Revision Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/tabler-icons.min.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Carbon */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Semantic */
+      --positive: #198038;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --focus: #0f62fe;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Type scale — Focused Tool */
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-success: 3px solid var(--positive);
+      --indicator-error: 3px solid var(--error);
+      --indicator-warning: 3px solid var(--warning);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Header */
+    .hub-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .title-block { max-width: 65ch; }
+    .eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 600; }
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Telemetry KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-indicated {
+      border-bottom: var(--indicator);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-helper {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Primary Tab Bar */
+    .nav-tabs-wrap {
+      border-bottom: var(--rule);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 0;
+      min-width: max-content;
+    }
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 0 var(--space-lg);
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--body-size);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-tab.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border-radius: 0;
+      border: 1px solid transparent;
+      height: 44px;
+      padding: 0 var(--space-lg) 0 var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      font-size: var(--body-size);
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-compact {
+      height: 40px;
+      padding: 0 var(--space-md);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Form Controls */
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .input-ctrl, .select-ctrl {
+      width: 100%;
+      height: 44px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      padding: 0 var(--space-md);
+      font-size: var(--body-size);
+      font-family: var(--font-body);
+    }
+    .select-ctrl {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .input-ctrl:focus, .select-ctrl:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    /* Section Headings & Layers */
+    .view-panel { display: none; gap: var(--space-lg); }
+    .view-panel.is-active { display: grid; }
+
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .section-sub {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .layer {
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    /* Tags / Pills */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-success {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .tag-warning {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* Notifications / Callout Strips */
+    .notice-strip {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .notice-strip.is-success { border-left: var(--indicator-success); }
+    .notice-strip.is-error { border-left: var(--indicator-error); }
+    .notice-strip.is-warning { border-left: var(--indicator-warning); }
+
+    /* Tier Filter Grid */
+    .tier-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .tier-btn {
+      appearance: none;
+      background: var(--surface-container);
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .tier-btn:hover { background: var(--surface-container-high); }
+    .tier-btn.is-active {
+      border-bottom: var(--indicator);
+      background: var(--surface-container);
+    }
+    .tier-btn-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .tier-btn-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz Layout */
+    .quiz-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .quiz-question-text {
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid transparent;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left-color: var(--primary);
+    }
+    .option-btn.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+      border-left-color: var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-surface);
+      border-left-color: var(--error);
+    }
+    .option-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      min-width: 24px;
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz Side Navigator */
+    .quiz-sidebar {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-dot-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .q-dot {
+      height: 40px;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .q-dot.is-current { border: 2px solid var(--primary); font-weight: 700; }
+    .q-dot.is-answered { background: var(--primary-container); color: var(--on-primary-container); }
+    .q-dot.is-correct { background: var(--tertiary-container); color: var(--on-surface); border-color: var(--positive); }
+    .q-dot.is-wrong { background: var(--error-container); color: var(--on-surface); border-color: var(--error); }
+    .q-dot.is-flagged { box-shadow: inset 0 -3px 0 var(--warning); }
+
+    /* Flashcards */
+    .flashcard-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .flashcard-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .flashcard-surface {
+      background: var(--surface-container);
+      min-height: 320px;
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      cursor: pointer;
+      border-left: 3px solid var(--primary);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard-surface:hover {
+      background: var(--surface-container-high);
+    }
+    .flashcard-surface.is-flipped {
+      border-left-color: var(--positive);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--positive);
+    }
+    .flashcard-prompt {
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .flashcard-answer {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .flashcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Reference Tables */
+    .ref-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.carbon-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    table.carbon-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule);
+      vertical-align: top;
+    }
+    table.carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    /* Calculators */
+    .calc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .calc-inputs {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .calc-outputs {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--indicator);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .input-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .output-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .output-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .output-tile .kpi-value {
+      font-size: 1.375rem;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .preset-btn {
+      appearance: none;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: 0 var(--space-sm);
+      height: 36px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .preset-btn:hover { background: var(--surface-container-high); }
+
+    .svg-diagram-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-top: var(--rule);
+      min-height: 210px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .svg-diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Utility & Responsive */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .inline-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .timer-badge {
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quiz-workspace, .flashcard-stage, .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-md) var(--space-sm); gap: var(--space-md); }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flashcard-controls, .ref-toolbar, .input-pair-grid { grid-template-columns: 1fr; }
+      .nav-tab { padding: 0 var(--space-md); font-size: 0.875rem; }
+      .flashcard-surface { padding: var(--space-md); min-height: 260px; }
+      .quiz-card, .calc-inputs, .calc-outputs { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hub-header">
+      <div class="header-top">
+        <div class="title-block">
+          <p class="eyebrow">UAE Civil Engineering Supervision &amp; Project Management</p>
+          <h1 class="headline"><strong>DM &amp; RAK Exam</strong> Revision Hub</h1>
+          <p class="subtitle">All 5 study tiers — interactive practice drills, 25-question timed mock exam, searchable flashcard decks, numerical code limits, and live structural calculators.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary btn-compact" onclick="exportProgressCsv()">
+            <i class="ti ti-download" aria-hidden="true"></i>
+            <span>Export Study Log</span>
+          </button>
+          <button type="button" class="btn btn-danger-ghost btn-compact" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i class="ti ti-refresh" aria-hidden="true"></i>
+            <span>Reset Progress</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-strip" aria-label="Study readiness summary">
+        <div class="kpi-tile is-indicated">
+          <span class="mono-label">Quizzes Mastered</span>
+          <span class="kpi-value" id="kpi-quiz-score">0 / 35</span>
+          <span class="kpi-helper" id="kpi-quiz-helper">Answer practice questions to track mastery</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">Mock Exam Best</span>
+          <span class="kpi-value" id="kpi-mock-best">—</span>
+          <span class="kpi-helper" id="kpi-mock-helper">Target: 20 / 25 (80%) in 45 min</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">Flashcards Known</span>
+          <span class="kpi-value" id="kpi-cards-known">0 / 42</span>
+          <span class="kpi-helper">Includes all 14 priority exam questions</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">Exam Trap Flags</span>
+          <span class="kpi-value">13</span>
+          <span class="kpi-helper">Crib-sheet vs. UAE / BS / ACI variances</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs-wrap" aria-label="Primary workspace views">
+        <div class="nav-tabs" role="tablist">
+          <button type="button" role="tab" class="nav-tab is-active" id="tab-btn-quizzes" onclick="switchView('quizzes')">
+            <i class="ti ti-checklist" aria-hidden="true"></i>
+            <span>Tier Quizzes</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" id="tab-btn-mock" onclick="switchView('mock')">
+            <i class="ti ti-clock-check" aria-hidden="true"></i>
+            <span>25-Q Mock Exam</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" id="tab-btn-flashcards" onclick="switchView('flashcards')">
+            <i class="ti ti-cards" aria-hidden="true"></i>
+            <span>Flashcard Decks</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" id="tab-btn-reference" onclick="switchView('reference')">
+            <i class="ti ti-table" aria-hidden="true"></i>
+            <span>Code Limits &amp; Traps</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" id="tab-btn-calculators" onclick="switchView('calculators')">
+            <i class="ti ti-calculator" aria-hidden="true"></i>
+            <span>Formula Calculators</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <div id="global-status-banner" class="notice-strip" style="display: none;" role="status" aria-live="polite"></div>
+
+    <!-- VIEW 1: TIER QUIZZES -->
+    <section id="view-quizzes" class="view-panel is-active" aria-label="Tier Practice Quizzes">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Practice Quizzes Across All 5 Study Tiers</h2>
+          <p class="section-sub">Select a study tier or isolate the 14 priority-flagged questions. Instant engineering feedback highlights exam-trap variances.</p>
+        </div>
+        <div class="inline-group">
+          <button type="button" class="btn btn-secondary btn-compact" id="priority-filter-btn" onclick="togglePriorityOnly()">
+            <i class="ti ti-flag" aria-hidden="true"></i>
+            <span>Priority Questions Only</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tier-selector-grid" id="quiz-tier-buttons"></div>
+
+      <div class="quiz-workspace">
+        <div class="quiz-card" id="quiz-main-card">
+          <div class="quiz-q-header">
+            <div class="inline-group">
+              <span class="mono-label" id="quiz-q-counter">Question 1 of 7</span>
+              <span class="tag" id="quiz-q-tier-tag">Tier 1</span>
+              <span class="tag tag-warning" id="quiz-q-priority-tag" style="display:none;">Priority Exam Item</span>
+            </div>
+            <span class="mono-label" id="quiz-q-topic">Shoring Systems</span>
+          </div>
+
+          <p class="quiz-question-text" id="quiz-q-text">Loading question…</p>
+
+          <div class="options-list" id="quiz-options-list"></div>
+
+          <div id="quiz-feedback-box" class="notice-strip" style="display:none;"></div>
+
+          <div class="filter-row">
+            <div class="inline-group">
+              <button type="button" class="btn btn-secondary btn-compact" onclick="stepQuizQuestion(-1)" id="quiz-prev-btn">
+                <i class="ti ti-arrow-left" aria-hidden="true"></i>
+                <span>Previous</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-compact" onclick="stepQuizQuestion(1)" id="quiz-next-btn">
+                <span>Next Question</span>
+                <i class="ti ti-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-compact" onclick="resetCurrentTierQuiz()">
+              <span>Clear Tier Answers</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="quiz-sidebar" aria-label="Question navigator">
+          <div class="inline-group" style="justify-content: space-between;">
+            <span class="mono-label">Tier Question Map</span>
+            <span class="mono-label" id="quiz-tier-accuracy">0%</span>
+          </div>
+          <div class="q-dot-grid" id="quiz-dot-grid"></div>
+          <div class="layer">
+            <span class="mono-label">Tier Focus</span>
+            <p id="quiz-tier-summary" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 25-QUESTION MOCK EXAM -->
+    <section id="view-mock" class="view-panel" aria-label="25-Question Timed Mock Exam">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">25-Question Closed-Book Mock Exam</h2>
+          <p class="section-sub">Modeled on the Set 1 25-question exam (45-minute target, pass benchmark 20 / 25). Flag uncertain items and submit when complete.</p>
+        </div>
+        <div class="inline-group">
+          <div class="timer-badge" id="mock-timer-display" aria-label="Remaining exam time">45:00</div>
+          <button type="button" class="btn btn-secondary btn-compact" id="mock-timer-toggle" onclick="toggleMockTimer()">
+            <i class="ti ti-player-play" aria-hidden="true"></i>
+            <span>Start Timer</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-compact" id="mock-submit-btn" onclick="submitMockExam()">
+            <i class="ti ti-check" aria-hidden="true"></i>
+            <span>Grade Mock Exam</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mock-results-banner" class="notice-strip" style="display:none;"></div>
+
+      <div class="quiz-workspace">
+        <div class="quiz-card">
+          <div class="quiz-q-header">
+            <div class="inline-group">
+              <span class="mono-label" id="mock-q-counter">Mock Q1 of 25</span>
+              <span class="tag tag-neutral" id="mock-q-tier-tag">Tier 1</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-compact" id="mock-flag-btn" onclick="toggleMockFlag()">
+              <i class="ti ti-bookmark" aria-hidden="true"></i>
+              <span>Flag for Review</span>
+            </button>
+          </div>
+
+          <p class="quiz-question-text" id="mock-q-text">Loading mock question…</p>
+
+          <div class="options-list" id="mock-options-list"></div>
+
+          <div id="mock-review-feedback" class="notice-strip" style="display:none;"></div>
+
+          <div class="filter-row">
+            <div class="inline-group">
+              <button type="button" class="btn btn-secondary btn-compact" onclick="stepMockQuestion(-1)" id="mock-prev-btn">
+                <i class="ti ti-arrow-left" aria-hidden="true"></i>
+                <span>Previous</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-compact" onclick="stepMockQuestion(1)" id="mock-next-btn">
+                <span>Next</span>
+                <i class="ti ti-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" class="btn btn-danger-ghost btn-compact" id="mock-retake-btn" onclick="retakeMockExam(this)">
+              <span>Retake Mock Exam</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="quiz-sidebar" aria-label="Mock exam navigator">
+          <div class="inline-group" style="justify-content: space-between;">
+            <span class="mono-label">25-Question Grid</span>
+            <span class="mono-label" id="mock-answered-count">0 / 25 Answered</span>
+          </div>
+          <div class="q-dot-grid" id="mock-dot-grid"></div>
+          <div class="layer" style="font-size: 0.8125rem; color: var(--on-surface-variant);">
+            <span class="mono-label">Legend</span>
+            <p style="margin: var(--space-xs) 0 0 0;">Blue fill = answered. Bottom amber bar = flagged. After grading, green = correct, red = incorrect.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FLASHCARD STUDY DECKS -->
+    <section id="view-flashcards" class="view-panel" aria-label="Searchable Flashcard Study Decks">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Active-Recall Flashcard Decks</h2>
+          <p class="section-sub">Search across all 42 cards by keyword, filter by study tier or status, tap a card to flip, and track mastery.</p>
+        </div>
+      </div>
+
+      <div class="flashcard-controls">
+        <div class="field">
+          <label for="flashcard-search">Search flashcards (e.g., secant, kentledge, D40, tremie, 34 °C)</label>
+          <input type="search" id="flashcard-search" class="input-ctrl" placeholder="Type keyword…" oninput="filterFlashcards()">
+        </div>
+        <div class="field">
+          <label for="flashcard-tier-filter">Filter by study tier</label>
+          <select id="flashcard-tier-filter" class="select-ctrl" onchange="filterFlashcards()">
+            <option value="all">All 5 Tiers (42 cards)</option>
+            <option value="1">Tier 1: Substructure &amp; Geotechnics</option>
+            <option value="2">Tier 2: Concrete Technology</option>
+            <option value="3">Tier 3: Reinforcement &amp; Slabs</option>
+            <option value="4">Tier 4: High-Rise &amp; Safety/CPM</option>
+            <option value="5">Tier 5: Exam Traps &amp; Priorities</option>
+            <option value="unmastered">Still Learning Only</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary btn-compact" onclick="shuffleFlashcards()">
+          <i class="ti ti-arrows-shuffle" aria-hidden="true"></i>
+          <span>Shuffle Deck</span>
+        </button>
+      </div>
+
+      <div class="flashcard-stage">
+        <div>
+          <div class="flashcard-surface" id="flashcard-card" tabindex="0" role="button" aria-label="Flip flashcard" onclick="flipFlashcard()" onkeydown="handleCardKey(event)">
+            <div class="inline-group" style="justify-content: space-between;">
+              <div class="inline-group">
+                <span class="tag" id="fc-tier-tag">Tier 1</span>
+                <span class="tag tag-warning" id="fc-priority-tag" style="display:none;">Priority</span>
+              </div>
+              <span class="mono-label" id="fc-side-label">Front — Question / Prompt</span>
+            </div>
+
+            <div id="fc-content-area">
+              <div class="flashcard-prompt" id="fc-prompt-text">Select or search a card</div>
+            </div>
+
+            <div class="inline-group" style="justify-content: space-between;">
+              <span class="mono-label" id="fc-counter">Card 1 of 42</span>
+              <span class="mono-label" id="fc-status-text">Tap card to reveal answer</span>
+            </div>
+          </div>
+
+          <div class="flashcard-actions" style="margin-top: var(--space-md);">
+            <div class="inline-group">
+              <button type="button" class="btn btn-secondary btn-compact" onclick="stepFlashcard(-1)">
+                <i class="ti ti-arrow-left" aria-hidden="true"></i>
+                <span>Previous</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-compact" onclick="stepFlashcard(1)">
+                <span>Next</span>
+                <i class="ti ti-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="inline-group">
+              <button type="button" class="btn btn-secondary btn-compact" onclick="markFlashcard(false)">
+                <i class="ti ti-repeat" aria-hidden="true"></i>
+                <span>Still Learning</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-compact" onclick="markFlashcard(true)">
+                <i class="ti ti-check" aria-hidden="true"></i>
+                <span>Mark Known</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="quiz-sidebar" aria-label="Filtered deck list">
+          <div class="inline-group" style="justify-content: space-between;">
+            <span class="mono-label">Deck Index</span>
+            <span class="mono-label" id="fc-known-summary">0 Known</span>
+          </div>
+          <div id="fc-index-list" style="max-height: 360px; overflow-y: auto; display: grid; gap: var(--space-xs);"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: NUMERICAL CODE LIMITS & EXAM TRAPS -->
+    <section id="view-reference" class="view-panel" aria-label="Numerical Code Limits and Exam Trap Matrix">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Numerical Code Limits &amp; Verification Matrix</h2>
+          <p class="section-sub">Fast lookup for Dubai Municipality / RAK exam figures, tender rebar benchmarks, and the 13 critical crib-sheet discrepancies.</p>
+        </div>
+      </div>
+
+      <div class="ref-toolbar">
+        <div class="field">
+          <label for="ref-search">Search code limits, test percentages, cover, or traps</label>
+          <input type="search" id="ref-search" class="input-ctrl" placeholder="Filter by term or number (e.g., 7.5 cm, 185, Ka, sonic)…" oninput="renderReferenceTables()">
+        </div>
+        <div class="field">
+          <label for="ref-category">Filter category</label>
+          <select id="ref-category" class="select-ctrl" onchange="renderReferenceTables()">
+            <option value="all">All Categories</option>
+            <option value="Shoring & Geotechnics">Shoring &amp; Geotechnics</option>
+            <option value="Piles & Testing">Piles &amp; Testing</option>
+            <option value="Concrete & Mix Limits">Concrete &amp; Mix Limits</option>
+            <option value="Cover, Striking & Rebar">Cover, Striking &amp; Rebar</option>
+            <option value="Slabs, PT & PM Benchmarks">Slabs, PT &amp; PM Benchmarks</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="carbon-table" aria-label="Numerical code limits reference table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Parameter / Rule</th>
+              <th>Exam Value</th>
+              <th>Conditions &amp; Site Notes</th>
+            </tr>
+          </thead>
+          <tbody id="ref-limits-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head" style="margin-top: var(--space-md);">
+        <div>
+          <h3 class="section-title" style="font-size: var(--subhead-size);">Critical &ldquo;Points to Verify&rdquo; — Crib Sheet vs. Standard UAE / BS / ACI Practice</h3>
+          <p class="section-sub">Know both the legacy crib-sheet value that may appear on the test key and the defensible site specification.</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="carbon-table" aria-label="Points to verify discrepancies">
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Study Notes / Crib Sheet</th>
+              <th>Standard UAE / BS / ACI Practice</th>
+              <th>Exam &amp; Site Guidance</th>
+            </tr>
+          </thead>
+          <tbody id="ref-traps-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 5: FORMULA CALCULATORS -->
+    <section id="view-calculators" class="view-panel" aria-label="Engineering Formula Calculators">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Exam Formula Calculators</h2>
+          <p class="section-sub">Live calculations with step-by-step working, preset exam problems, and pass/fail compliance checks.</p>
+        </div>
+      </div>
+
+      <div class="calc-tabs" role="tablist" aria-label="Select calculator">
+        <button type="button" class="btn btn-primary btn-compact" id="calc-tab-concrete" onclick="switchCalc('concrete')">1. Concrete Acceptance &amp; Fm</button>
+        <button type="button" class="btn btn-secondary btn-compact" id="calc-tab-piles" onclick="switchCalc('piles')">2. Piling Tests &amp; Cap Geometry</button>
+        <button type="button" class="btn btn-secondary btn-compact" id="calc-tab-earth" onclick="switchCalc('earth')">3. Shoring Lateral Pressure</button>
+        <button type="button" class="btn btn-secondary btn-compact" id="calc-tab-beam" onclick="switchCalc('beam')">4. Beam SFD, BMD &amp; Stirrups</button>
+        <button type="button" class="btn btn-secondary btn-compact" id="calc-tab-estimate" onclick="switchCalc('estimate')">5. Rebar &amp; Borehole Estimator</button>
+      </div>
+
+      <!-- Calc 1: Concrete -->
+      <div id="calc-panel-concrete" class="calc-grid">
+        <div class="calc-inputs">
+          <div class="inline-group" style="justify-content: space-between;">
+            <span class="mono-label">Concrete Acceptance &amp; Target Mean</span>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" onclick="loadConcretePreset('exA')">Notes Cyl Ex A (30N)</button>
+            <button type="button" class="preset-btn" onclick="loadConcretePreset('exB')">Notes Cube Ex B (30N)</button>
+            <button type="button" class="preset-btn" onclick="loadConcretePreset('mock17')">Mock Q17 (35N Fm)</button>
+          </div>
+          <div class="input-pair-grid">
+            <div class="field">
+              <label for="conc-mode">Test Specimen Type</label>
+              <select id="conc-mode" class="select-ctrl" onchange="updateConcreteCalc()">
+                <option value="cube">4 Standard Cubes (150 mm)</option>
+                <option value="cylinder">3 Cylinders (150×300 mm)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="conc-grade">Characteristic Grade Fc (N/mm²)</label>
+              <input type="number" id="conc-grade" class="input-ctrl" value="30" min="15" max="90" step="5" oninput="updateConcreteCalc()">
+            </div>
+          </div>
+          <div class="input-pair-grid">
+            <div class="field">
+              <label for="conc-r1">Reading 1 (N/mm²)</label>
+              <input type="number" id="conc-r1" class="input-ctrl" value="25" min="1" max="120" step="0.5" oninput="updateConcreteCalc()">
+            </div>
+            <div class="field">
+              <label for="conc-r2">Reading 2 (N/mm²)</label>
+              <input type="number" id="conc-r2" class="input-ctrl" value="28" min="1" max="120" step="0.5" oninput="updateConcreteCalc()">
+            </div>
+            <div class="field">
+              <label for="conc-r3">Reading 3 (N/mm²)</label>
+              <input type="number" id="conc-r3" class="input-ctrl" value="35" min="1" max="120" step="0.5" oninput="updateConcreteCalc()">
+            </div>
+            <div class="field" id="conc-r4-wrap">
+              <label for="conc-r4">Reading 4 — Cube only (N/mm²)</label>
+              <input type="number" id="conc-r4" class="input-ctrl" value="40" min="1" max="120" step="0.5" oninput="updateConcreteCalc()">
+            </div>
+          </div>
+          <div class="input-pair-grid">
+            <div class="field">
+              <label for="conc-defl">Slab Load Test Deflection (mm)</label>
+              <input type="number" id="conc-defl" class="input-ctrl" value="12" min="0.1" max="100" step="0.5" oninput="updateConcreteCalc()">
+            </div>
+            <div class="field">
+              <label for="conc-rec">Deflection Recovery (mm)</label>
+              <input type="number" id="conc-rec" class="input-ctrl" value="8" min="0" max="100" step="0.5" oninput="updateConcreteCalc()">
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-outputs" id="conc-outputs"></div>
+      </div>
+
+      <!-- Calc 2: Piles -->
+      <div id="calc-panel-piles" class="calc-grid" style="display:none;">
+        <div class="calc-inputs">
+          <span class="mono-label">Piling Testing Schedule &amp; Cap Geometry</span>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" onclick="loadPilePreset(400, 35, 800, 'friction', 240)">Ex 3 (400 piles, 35m)</button>
+            <button type="button" class="preset-btn" onclick="loadPilePreset(120, 22, 600, 'end', 180)">600 mm End Bearing</button>
+            <button type="button" class="preset-btn" onclick="loadPilePreset(250, 32, 900, 'friction', 300)">Mock Q3/Q5 (300t)</button>
+          </div>
+          <div class="input-pair-grid">
+            <div class="field">
+              <label for="pile-count">Total Working Piles on Site (N)</label>
+              <input type="number" id="pile-count" class="input-ctrl" value="400" min="1" max="5000" oninput="updatePileCalc()">
+            </div>
+            <div class="field">
+              <label for="pile-len">Pile Length (m)</label>
+              <input type="number" id="pile-len" class="input-ctrl" value="35" min="5" max="90" oninput="updatePileCalc()">
+            </div>
+            <div class="field">
+              <label for="pile-dia">Pile Diameter Φ (mm)</label>
+              <input type="number" id="pile-dia" class="input-ctrl" value="800" min="300" max="2000" step="50" oninput="updatePileCalc()">
+            </div>
+            <div class="field">
+              <label for="pile-type">Structural Category</label>
+              <select id="pile-type" class="select-ctrl" onchange="updatePileCalc()">
+                <option value="friction">Friction Pile (test after 28 days)</option>
+                <option value="end">End Bearing Pile</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pile-load">Working Design Load P (tonnes)</label>
+              <input type="number" id="pile-load" class="input-ctrl" value="240" min="20" max="2000" step="10" oninput="updatePileCalc()">
+            </div>
+            <div class="field">
+              <label for="pile-dev">Surveyed Position Deviation (cm)</label>
+              <input type="number" id="pile-dev" class="input-ctrl" value="5" min="0" max="30" step="0.5" oninput="updatePileCalc()">
+            </div>
+          </div>
+        </div>
+        <div class="calc-outputs" id="pile-outputs"></div>
+      </div>
+
+      <!-- Calc 3: Lateral Earth Pressure -->
+      <div id="calc-panel-earth" class="calc-grid" style="display:none;">
+        <div class="calc-inputs">
+          <span class="mono-label">Shoring Wall Lateral Earth &amp; Surcharge Force</span>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" onclick="loadEarthPreset(6, 1.8, 30, 1.0)">Ex 4 (L=6m, γ=1.8, φ=30°)</button>
+            <button type="button" class="preset-btn" onclick="loadEarthPreset(9, 1.9, 32, 1.5)">3-Basement Sand (9m)</button>
+          </div>
+          <div class="input-pair-grid">
+            <div class="field">
+              <label for="earth-l">Retained Excavation Height L (m)</label>
+              <input type="number" id="earth-l" class="input-ctrl" value="6" min="1" max="25" step="0.5" oninput="updateEarthCalc()">
+            </div>
+            <div class="field">
+              <label for="earth-gamma">Soil Unit Weight γ (t/m³)</label>
+              <input type="number" id="earth-gamma" class="input-ctrl" value="1.8" min="1.2" max="2.4" step="0.05" oninput="updateEarthCalc()">
+            </div>
+            <div class="field">
+              <label for="earth-phi">Soil Friction Angle φ (deg)</label>
+              <input type="number" id="earth-phi" class="input-ctrl" value="30" min="15" max="45" step="1" oninput="updateEarthCalc()">
+            </div>
+            <div class="field">
+              <label for="earth-q">Ground Surface Surcharge q (t/m²)</label>
+              <input type="number" id="earth-q" class="input-ctrl" value="1" min="0" max="5" step="0.25" oninput="updateEarthCalc()">
+            </div>
+          </div>
+          <div class="notice-strip is-warning">
+            <span class="mono-label">Exam Trap Check</span>
+            <span style="font-size: 0.875rem;">DM Notes swap <strong>Kp = 0.33</strong> and <strong>Ka = 3</strong>, and omit Ka on the surcharge block (<code>F = 1×L×q</code>). Standard Rankine mechanics uses <code>Ka = (1−sinφ)/(1+sinφ) = 0.33</code> for φ=30°, and multiplies surcharge by Ka. Both are computed on the right.</span>
+          </div>
+        </div>
+        <div class="calc-outputs" id="earth-outputs"></div>
+      </div>
+
+      <!-- Calc 4: Beam SFD & BMD -->
+      <div id="calc-panel-beam" class="calc-grid" style="display:none;">
+        <div class="calc-inputs">
+          <span class="mono-label">Beam Shear, Bending Moment &amp; Seismic Stirrups</span>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" onclick="loadBeamPreset('simple', 8, 2)">Ex 13.5 (Simple 8m, 2 t/m)</button>
+            <button type="button" class="preset-btn" onclick="loadBeamPreset('continuous', 6, 3)">Ex 13.6 (2-Span 6m, 3 t/m)</button>
+            <button type="button" class="preset-btn" onclick="loadBeamPreset('simple', 6, 4)">Mock Q25 (Simple 6m, 4 t/m)</button>
+          </div>
+          <div class="field">
+            <label for="beam-type">Beam Support Configuration</label>
+            <select id="beam-type" class="select-ctrl" onchange="updateBeamCalc()">
+              <option value="simple">Simply Supported Single Span (UDL)</option>
+              <option value="continuous">Two Equal Continuous Spans (UDL)</option>
+            </select>
+          </div>
+          <div class="input-pair-grid">
+            <div class="field">
+              <label for="beam-l">Span Length L (m)</label>
+              <input type="number" id="beam-l" class="input-ctrl" value="8" min="1" max="20" step="0.5" oninput="updateBeamCalc()">
+            </div>
+            <div class="field">
+              <label for="beam-w">Uniformly Distributed Load w (t/m)</label>
+              <input type="number" id="beam-w" class="input-ctrl" value="2" min="0.2" max="25" step="0.2" oninput="updateBeamCalc()">
+            </div>
+          </div>
+        </div>
+        <div class="calc-outputs" id="beam-outputs"></div>
+      </div>
+
+      <!-- Calc 5: Tender Rebar & Borehole Estimator -->
+      <div id="calc-panel-estimate" class="calc-grid" style="display:none;">
+        <div class="calc-inputs">
+          <span class="mono-label">PM Estimating Benchmarks &amp; Borehole Grid</span>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" onclick="loadEstimatePreset('flat', 300, 60, 40, 30)">Ex 7 &amp; 11 (300m³ Flat, 60×40m)</button>
+            <button type="button" class="preset-btn" onclick="loadEstimatePreset('pt', 450, 80, 50, 28)">High-Rise PT Podium</button>
+          </div>
+          <div class="input-pair-grid">
+            <div class="field">
+              <label for="est-slab">Slab System Type</label>
+              <select id="est-slab" class="select-ctrl" onchange="updateEstimateCalc()">
+                <option value="solid">Solid Slab (100–120 kg/m³)</option>
+                <option value="flat" selected>Flat Slab (160–185 kg/m³)</option>
+                <option value="waffle">Waffle Slab (160–185 kg/m³)</option>
+                <option value="hurdy">Hurdy / Hollow Block (160–185 kg/m³)</option>
+                <option value="paneled">Paneled Beam Slab (150–180 kg/m³)</option>
+                <option value="pt">Post-Tensioned Slab (60–65 kg/m³)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="est-vol">Concrete Volume (m³)</label>
+              <input type="number" id="est-vol" class="input-ctrl" value="300" min="10" max="20000" step="10" oninput="updateEstimateCalc()">
+            </div>
+          </div>
+          <div class="input-pair-grid">
+            <div class="field">
+              <label for="est-plot-l">Building Plot Length (m)</label>
+              <input type="number" id="est-plot-l" class="input-ctrl" value="60" min="10" max="500" step="5" oninput="updateEstimateCalc()">
+            </div>
+            <div class="field">
+              <label for="est-plot-w">Building Plot Width (m)</label>
+              <input type="number" id="est-plot-w" class="input-ctrl" value="40" min="10" max="500" step="5" oninput="updateEstimateCalc()">
+            </div>
+          </div>
+          <div class="field">
+            <label for="est-raft-b">Raft Short Dimension B (m) — for Borehole Depth</label>
+            <input type="number" id="est-raft-b" class="input-ctrl" value="30" min="5" max="150" step="1" oninput="updateEstimateCalc()">
+          </div>
+        </div>
+        <div class="calc-outputs" id="estimate-outputs"></div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       DATA STORE — Grounded in DM/RAK Study Guide Set 1, Set 2 & Training Sessions
+       All strings use backtick template literals for safe apostrophe/quote handling.
+    ========================================================================= */
+
+    const STUDY_TIERS = [
+      { id: 1, name: `Substructure & Geotechnics`, short: `Tier 1`, desc: `Shoring walls, bored/CFA piling, pile tests, pile caps, earth pressure, soil investigation, and dewatering.` },
+      { id: 2, name: `Concrete Technology`, short: `Tier 2`, desc: `Cube & cylinder acceptance, slab load tests, slump, hot weather limits, cover, formwork striking, admixtures, and water salts.` },
+      { id: 3, name: `Reinforcement & Slabs`, short: `Tier 3`, desc: `Raft vs. suspended slab detailing, D40 couplers, beam-column joints, 3-pile caps, rebar densities, and post-tensioning.` },
+      { id: 4, name: `High-Rise, Safety & CPM`, short: `Tier 4`, desc: `High-rise lateral systems, climbing/table formwork, crane & hoist certification, CPM float, and beam SFD/BMD.` },
+      { id: 5, name: `Exam Traps & Priorities`, short: `Tier 5`, desc: `The 14 priority-flagged exam items and 13 crib-sheet vs. UAE/BS/ACI standard practice discrepancies.` }
+    ];
+
+    const PRACTICE_QUIZ = [
+      /* TIER 1 (7 questions) */
+      {
+        id: `q1_1`, tier: 1, topic: `Shoring Systems`, priority: `Priority Q1`,
+        question: `A 3-basement excavation is located in loose, non-cohesive sand where the water table sits above formation level. Which piled shoring system is specified and how is it cast?`,
+        options: [
+          `Contiguous piles with a 5 to 7.5 cm gap between reinforced piles`,
+          `Secant piles with interlocking plain concrete primary piles cast first, then reinforced secondary piles cutting into them`,
+          `H-beams with concrete infill panels up to 9 m depth`,
+          `Soldier piles typically used for shallow sewer trenches`
+        ],
+        correctIndex: 1,
+        explanation: `Secant piles are used up to 3 basements when excavation extends below groundwater level in non-cohesive soil. There are no gaps: the unreinforced (plain) concrete primary pile is cast first, and the reinforced secondary pile cuts into it to form a watertight interlock.`
+      },
+      {
+        id: `q1_2`, tier: 1, topic: `Shoring Systems`, priority: `Priority Q1`,
+        question: `What is the standard clear gap left between contiguous shoring piles, and when are they permitted?`,
+        options: [
+          `0 cm (interlocking), when excavation is below the water table`,
+          `5 to 7.5 cm, when groundwater is deeper than excavation level in cohesive soil (up to 2 basements)`,
+          `10 to 15 cm, for any depth up to 4 basements`,
+          `2 to 3 cm, exclusively in loose dry sand`
+        ],
+        correctIndex: 1,
+        explanation: `Contiguous piles are all reinforced and spaced with a 5 to 7.5 cm gap. They are restricted to cohesive soils where the groundwater level is below the final excavation level (up to 2 basements).`
+      },
+      {
+        id: `q1_3`, tier: 1, topic: `Piles & Drilling`, priority: null,
+        question: `During bored pile construction in a high water table, why must the steel casing be kept filled with water at or above the groundwater level?`,
+        options: [
+          `To accelerate concrete curing at the pile tip`,
+          `To prevent boiling (upward seepage failure) at the base of the bore, which causes excessive settlement`,
+          `To wash clay off the reinforcement cage during lowering`,
+          `To eliminate the need for a tremie pipe during concreting`
+        ],
+        correctIndex: 1,
+        explanation: `Maintaining water head inside the casing equal to or above the external groundwater table balances hydrostatic pressure and prevents base boiling, which would loosen the bearing stratum and cause excessive settlement. Concrete is still placed by tremie embedded at least 1 m.`
+      },
+      {
+        id: `q1_4`, tier: 1, topic: `Pile Spacing & Deviation`, priority: null,
+        question: `A 900 mm diameter friction pile is surveyed 9 cm out of its design position. What are the minimum center-to-center spacing for friction piles and the required action for the 9 cm deviation?`,
+        options: [
+          `Min spacing 2Φ (1.8 m); accept deviation since limit is 10 cm`,
+          `Min spacing 3Φ to 5Φ (2.7 m to 4.5 m); redesign the pile cap because deviation exceeds 7 cm`,
+          `Min spacing 2.5Φ (2.25 m); chip away 2 cm of pile head concrete`,
+          `Min spacing 1.0 m fixed; ignore deviation under 15 cm`
+        ],
+        correctIndex: 1,
+        explanation: `Friction piles require 3Φ to 5Φ spacing (minimum 1.0 m). The maximum accepted position deviation is 7 cm; at 9 cm, the eccentricity requires redesigning the pile cap.`
+      },
+      {
+        id: `q1_5`, tier: 1, topic: `Pile Testing`, priority: `Priority Q2`,
+        question: `A site has 400 working piles, each 35 m long. According to the study guide testing frequencies, how many piles require static load, dynamic load, integrity, and sonic testing?`,
+        options: [
+          `Static: 4, Dynamic: 20, Integrity: 400, Sonic: 400`,
+          `Static: 20, Dynamic: 4, Integrity: 200, Sonic: 0`,
+          `Static: 4, Dynamic: 40, Integrity: 400, Sonic: 20`,
+          `Static: 8, Dynamic: 20, Integrity: 100, Sonic: 400`
+        ],
+        correctIndex: 0,
+        explanation: `Test frequencies are 1% Static (4 piles), 5% Dynamic (20 piles), 100% Integrity (all 400 piles), and Sonic logging for all piles longer than 30 m (all 400 piles since L = 35 m).`
+      },
+      {
+        id: `q1_6`, tier: 1, topic: `Static Load Test & Pile Caps`, priority: `Priority Q2`,
+        question: `How long does a standard working-pile static load test run (up to 1.5 × design load via kentledge), and why is soil compaction not required beneath a pile cap?`,
+        options: [
+          `12 hours; compaction is omitted because pile caps sit below the water table`,
+          `23 hours (1,380 minutes); compaction is not required because loads transfer through the piles, not the soil underneath`,
+          `48 hours; compaction is omitted only for end-bearing piles`,
+          `23 hours; compaction is omitted because blinding concrete carries the column load`
+        ],
+        correctIndex: 1,
+        explanation: `The 4-cycle static load test totals 1,380 minutes (23 hours), holding 150% P for 720 minutes in Cycle 3. Compaction beneath a pile cap is unnecessary because the cap transfers structural load directly into the piles, with pile bars projecting at least 60 cm into a cap roughly 2Φ deep.`
+      },
+      {
+        id: `q1_7`, tier: 1, topic: `Soil Investigation & Dewatering`, priority: `Priority Q13`,
+        question: `For a building plot measuring 60 m × 40 m with a 30 m × 50 m raft foundation, how many boreholes does a 20 m grid (including edges) give, and what borehole depth is required?`,
+        options: [
+          `6 boreholes; depth 20 to 30 m`,
+          `12 boreholes (4 × 3 lines); depth 45 to 60 m (1.5 to 2 × raft short dimension)`,
+          `9 boreholes; depth 75 to 100 m (1.5 to 2 × raft long dimension)`,
+          `15 boreholes; depth fixed at 15 m`
+        ],
+        correctIndex: 1,
+        explanation: `A 20 m grid over 60 m × 40 m creates 4 grid lines (0, 20, 40, 60) × 3 grid lines (0, 20, 40) = 12 boreholes. Borehole depth must be 1.5 to 2 times the short dimension of the raft (1.5–2 × 30 m = 45 to 60 m).`
+      },
+
+      /* TIER 2 (7 questions) */
+      {
+        id: `q2_1`, tier: 2, topic: `Cube Acceptance`, priority: null,
+        question: `Four standard 15 × 15 × 15 cm cubes for Grade 30 N/mm² concrete yield 25, 28, 35, and 40 N/mm². Under the DM notes cube criteria, is the concrete accepted?`,
+        options: [
+          `Accepted — overall mean is 32 N/mm² which equals 30 + 2`,
+          `Rejected — Pair 1 average (26.5 N/mm²) falls below the minimum pair limit of 27 N/mm² (30 − 3)`,
+          `Accepted — Pair 2 average is 37.5 N/mm² which offsets Pair 1`,
+          `Rejected — single lowest cube must exceed 30 N/mm²`
+        ],
+        correctIndex: 1,
+        explanation: `Both checks must pass: (1) Overall mean (32) ≥ Fc + 2 (32) passes; (2) Each pair average ≥ Fc − 3 (27) fails because Pair 1 (25+28)/2 = 26.5 < 27. Note: the original notes misprinted Pair 2 as 34.5 instead of 37.5, and BS practice checks mean ≥ Fc+3 and single ≥ Fc−3.`
+      },
+      {
+        id: `q2_2`, tier: 2, topic: `Slab Load Test`, priority: null,
+        question: `When concrete cubes fail, a slab load test is carried out using the greater of (1.5 L.L + D.L) or 1.25 (L.L + D.L). If a slab deflects 12 mm and recovers 8 mm after unloading, what is the verdict?`,
+        options: [
+          `Pass — recovery exceeds 60%`,
+          `Fail — recovery is 66.7%, which is less than the required > 75%; repeat the test once, and demolish if it fails again`,
+          `Pass — 8 mm recovery is within the 10 mm code tolerance`,
+          `Immediate demolition without retesting`
+        ],
+        correctIndex: 1,
+        explanation: `Recovery ratio = 8 / 12 = 66.7%. Acceptance requires recovery strictly greater than 75% of total deflection. If recovery is below 75%, the test is repeated once; a second failure requires demolition.`
+      },
+      {
+        id: `q2_3`, tier: 2, topic: `Formwork Striking & Cover`, priority: null,
+        question: `A suspended slab is cast on 1 March. Under the Set 1 striking rules, when may soffit formwork be stripped if props remain in place versus if props are removed?`,
+        options: [
+          `2 days with props; 7 days without props`,
+          `7 days with props in place; 14 days when props are removed (21 days for a 2 m cantilever)`,
+          `14 days with props; 28 days without props`,
+          `3 days with props; 10 days without props`
+        ],
+        correctIndex: 1,
+        explanation: `Set 1 lists: side forms (columns/beam sides) 2 days; soffits with props kept in place 7 days; soffits with props removed 14 days; 2 m cantilever 21 days. Standard concrete covers in Set 1 are 2–3 cm (beams/slabs), 3–3.5 cm (columns), and 7.5 cm (footings/piles).`
+      },
+      {
+        id: `q2_4`, tier: 2, topic: `Hot Weather & Slump`, priority: null,
+        question: `What slump range is specified for bored piles, and how do you distinguish excess water from a plasticiser on site?`,
+        options: [
+          `2 to 3 inches; excess water stays cohesive while plasticiser segregates`,
+          `6 to 8 inches (150 ± 25 mm); excess water slumps non-cohesively while a plasticised mix remains cohesive`,
+          `3 to 5 inches; both mixes behave identically in a slump cone`,
+          `1 to 2 inches; plasticiser reduces slump below 25 mm`
+        ],
+        correctIndex: 1,
+        explanation: `Piles require high workability (6 to 8 inches, e.g., 150 ± 25 mm in the 30N piling mix with 400 kg cement and w/c 0.45). Excess water produces a sheared, non-cohesive slump, whereas a plasticiser such as Febflow maintains cohesion.`
+      },
+      {
+        id: `q2_5`, tier: 2, topic: `Admixtures`, priority: `Priority Q4`,
+        question: `Which admixture decreases hydration temperature and resists high soil chlorides/sulphates, and which cement type must be paired with it?`,
+        options: [
+          `Micro silica, paired with Sulphate Resisting Cement (SRC)`,
+          `GGBS (Ground Granulated Blast-furnace Slag), which must be used with Ordinary Portland Cement (OPC)`,
+          `Calcium nitrite, paired with high-alumina cement`,
+          `Pudlo waterproofing admixture, paired with rapid-hardening cement`
+        ],
+        correctIndex: 1,
+        explanation: `GGBS lowers hydration temperature, increases strength, and resists chloride/sulphate attack; the notes explicitly specify that OPC must be used with GGBS. Micro silica is a densifier, calcium nitrite is a corrosion inhibitor, and Pudlo is a waterproofing admixture.`
+      },
+      {
+        id: `q2_6`, tier: 2, topic: `Target Mean Strength & Durability`, priority: null,
+        question: `For characteristic concrete strength Fc = 40 N/mm² (with K = 1.64 and standard deviation S = 6.1 N/mm²), what is the Target Mean Strength Fm, and which hardened concrete test is destructive?`,
+        options: [
+          `Fm = 46.1 N/mm²; Rebound hammer is destructive`,
+          `Fm = 50.0 N/mm²; Core test is destructive`,
+          `Fm = 44.0 N/mm²; Ultrasonic pulse velocity is destructive`,
+          `Fm = 52.5 N/mm²; Load test is always destructive`
+        ],
+        correctIndex: 1,
+        explanation: `Fm = Fc + K × S = 40 + (1.64 × 6.1) = 40 + 10.004 ≈ 50 N/mm². Among hardened tests, cutting cores is destructive, while ultrasonic testing checks homogeneity and crack absence non-destructively.`
+      },
+      {
+        id: `q2_7`, tier: 2, topic: `Mixing Water & Carbonation`, priority: null,
+        question: `What are the maximum allowable limits for soluble sulphates (SO₃) and chlorides (Cl) in concrete mixing water, and how is carbonation resisted?`,
+        options: [
+          `SO₃ ≤ 500 ppm, Cl ≤ 1,000 ppm; resisted by adding calcium chloride`,
+          `SO₃ ≤ 1,000 ppm (0.1%), Cl ≤ 500 ppm (0.05%), organic = 0; carbonation is resisted by increasing cement content`,
+          `SO₃ ≤ 2,000 ppm, Cl ≤ 2,000 ppm; resisted by lowering cement content`,
+          `Both ≤ 100 ppm; resisted by reducing concrete cover`
+        ],
+        correctIndex: 1,
+        explanation: `Mixing water limits are SO₃ ≤ 0.1% (1,000 ppm), Cl ≤ 0.05% (500 ppm), CO₃ ≤ 0.1% (1,000 ppm), and 0.0 organic matter. Carbonation (CO₂ reacting with Ca(OH)₂ to lower alkalinity) is resisted according to the notes by increasing cement content.`
+      },
+
+      /* TIER 3 (7 questions) */
+      {
+        id: `q3_1`, tier: 3, topic: `Raft Reinforcement`, priority: `Priority Q5 & Q7`,
+        question: `In a raft foundation (with Φ16 T&B main mesh), where must the additional Φ25 bottom steel and additional Φ20 top steel be placed, and why?`,
+        options: [
+          `Additional bottom steel mid-span and additional top steel under columns, just like a suspended slab`,
+          `Additional bottom steel directly under columns and additional top steel at mid-span between columns, because upward soil pressure bends the raft like an upside-down slab`,
+          `Both additional layers concentrated under the perimeter edge beams only`,
+          `Additional steel placed arbitrarily wherever bar lengths are shortest`
+        ],
+        correctIndex: 1,
+        explanation: `A raft behaves as an inverted slab pushed upward by soil bearing pressure: maximum tension occurs at the bottom beneath columns and at the top in mid-span between columns. Extra steel always goes at maximum moment.`
+      },
+      {
+        id: `q3_2`, tier: 3, topic: `Bar Splices`, priority: `Priority Q6 & Q7`,
+        question: `Where should bottom bars be spliced in a suspended slab vs. a raft, and what lap splice length is used for a 40 mm (D40) bar?`,
+        options: [
+          `Suspended slab bottom splices at mid-span; raft bottom splices under columns; D40 lap = 50Φ (2.0 m)`,
+          `Suspended slab bottom splices near supports; raft bottom splices at mid-span; D40 uses couplers only (no lap splice)`,
+          `Both spliced at mid-span; D40 lap = 40Φ (1.6 m)`,
+          `Both spliced at columns; D40 welded only`
+        ],
+        correctIndex: 1,
+        explanation: `Splices belong in minimum-moment zones and must be staggered: bottom bars splice near supports in a suspended slab and at mid-span in a raft. For 40 mm (D40) bars, lap splicing is prohibited — mechanical couplers must be used.`
+      },
+      {
+        id: `q3_3`, tier: 3, topic: `Beam-Column Joint`, priority: `Priority Q10`,
+        question: `At a high-rise beam-column connection in a seismic zone, how are stirrups detailed for a beam spanning 6 m?`,
+        options: [
+          `Stop column stirrups at the beam soffit; close up beam stirrups over mid-span L/2`,
+          `Continue column stirrups through the joint, close up column stirrups for 1 m above and 1 m below the joint, and close up beam stirrups for L/4 (1.5 m) or safely L/3 (2.0 m) from each support`,
+          `Close up column stirrups for 30 cm only; omit stirrups inside the joint core`,
+          `Use uniform stirrup spacing throughout beam and column`
+        ],
+        correctIndex: 1,
+        explanation: `Seismic detailing requires continuing column stirrups inside the joint core, closing up column stirrups for 1 m above and 1 m below the connection, and closing up beam stirrups over L/4 (1.5 m) or more conservatively L/3 (2.0 m) at each end.`
+      },
+      {
+        id: `q3_4`, tier: 3, topic: `3-Pile Cap Detailing`, priority: `Priority Q11`,
+        question: `Which detailing arrangement correctly describes a reinforced concrete 3-pile cap?`,
+        options: [
+          `Square cap with piles at 1.5Φ spacing, single top mesh only, and 20 cm pile bar projection`,
+          `Triangular cap with piles at 2.5Φ–3Φ c/c, column at centroid, 3 bands of main bottom bars connecting pile-to-pile along triangle sides, 60 cm pile bar projection, depth ≈ 2Φ, and 7.5 cm cover`,
+          `Circular cap with radial top bars only and 3 cm cover`,
+          `Triangular cap with column bars resting on blinding concrete`
+        ],
+        correctIndex: 1,
+        explanation: `A 3-pile cap is triangular with the column at the centroid and piles spaced 2.5Φ to 3Φ. Main bottom tension bands run between pile centers along the three sides, supplemented by light bottom mesh, top mesh, perimeter side bars, 60 cm pile bar projection, depth ≈ 2Φ, and 7.5 cm cover.`
+      },
+      {
+        id: `q3_5`, tier: 3, topic: `Slab Rebar Densities`, priority: null,
+        question: `For tender estimating in Dubai/RAK, what is the benchmark rebar density for a 300 m³ flat slab compared to a post-tensioned (PT) slab?`,
+        options: [
+          `Flat slab: 100–120 kg/m³ (30–36 t); PT slab: 160–185 kg/m³`,
+          `Flat slab: 160–185 kg/m³ (48–55.5 t); PT slab: 60–65 kg/m³`,
+          `Flat slab: 220–250 kg/m³; PT slab: 100–120 kg/m³`,
+          `Both average 150 kg/m³`
+        ],
+        correctIndex: 1,
+        explanation: `Parametric rebar benchmarks: Solid slab 100–120 kg/m³; Flat, Waffle, and Hurdy slabs 160–185 kg/m³ (giving 48 to 55.5 tonnes for 300 m³); Paneled beam 150–180 kg/m³; Post-tensioned slab 60–65 kg/m³.`
+      },
+      {
+        id: `q3_6`, tier: 3, topic: `Post-Tensioning Sequence`, priority: `Priority Q3`,
+        question: `What is the correct operational sequence and initial stressing criterion for a post-tensioned (PT) slab?`,
+        options: [
+          `Grouting → Initial stressing → Formwork removal → Final stressing`,
+          `Initial stressing at 16–24 hrs (9–12 N cube strength) → Final stressing (~4 days) → Formwork removal (if unloaded) → Grouting last`,
+          `Final stressing at 24 hrs → Formwork removal → Grouting → Initial stressing`,
+          `Formwork removal at 24 hrs → Initial stressing → Grouting → Final stressing`
+        ],
+        correctIndex: 1,
+        explanation: `Initial stressing occurs at 16–24 hours once cubes reach 9–12 N/mm²; final stressing is typically at ~4 days; formwork may then be stripped if no upper slab loads it; cementitious grouting of the ducts is carried out last.`
+      },
+      {
+        id: `q3_7`, tier: 3, topic: `PT Components & Classes`, priority: `Priority Q3`,
+        question: `In a PT slab, what is the purpose and maximum spacing of a "pour strip", what is a "flower", and which PT class allows zero cracks (e.g., water tanks)?`,
+        options: [
+          `Pour strip at ≤ 60 m for drainage; flower is the stressing jack; Class 3 allows no cracks`,
+          `Pour strip left open at ≤ 30 m spacing to permit elastic shortening without overstressing restrained columns; flower is splayed dead-end strands gripping concrete without duct; Class 1 allows no cracks`,
+          `Pour strip at ≤ 10 m for thermal expansion; flower is the grout vent; Class 2 allows no cracks`,
+          `Pour strip is permanent expansion joint; flower is a chair support; Class 1 allows limited cracks`
+        ],
+        correctIndex: 1,
+        explanation: `Pour strips (spaced ≤ 30 m) allow slab edges to shorten during stressing without building up restraint forces in columns/walls. Dead-end strand tails are splayed into a "flower" (without duct) to anchor in concrete. Class 1 prohibits cracking (water-retaining structures).`
+      },
+
+      /* TIER 4 (7 questions) */
+      {
+        id: `q4_1`, tier: 4, topic: `High-Rise Structural Systems`, priority: `Priority Q8`,
+        question: `Which structural systems govern lateral wind and seismic stability in high-rise buildings?`,
+        options: [
+          `Isolated pad footings and unreinforced masonry infill walls`,
+          `Shear wall / central core systems, rigid moment frames, framed-tube structures, and outrigger-belt truss systems`,
+          `Soldier pile walls and timber truss roofs`,
+          `Hurdy hollow-block slabs acting without columns`
+        ],
+        correctIndex: 1,
+        explanation: `High-rise lateral stability relies on central reinforced concrete cores and shear walls, moment-resisting frames, perimeter framed tubes, and outrigger trusses linking the core to perimeter columns.`
+      },
+      {
+        id: `q4_2`, tier: 4, topic: `High-Rise Formwork`, priority: `Priority Q9`,
+        question: `Which formwork and scaffolding systems are standard for high-rise core walls versus typical repetitive floor slabs?`,
+        options: [
+          `Conventional timber props for core walls; trench boxes for slabs`,
+          `Self-climbing / jump formwork or slipform for core walls; flying table forms and modular aluminum shoring systems for floor slabs`,
+          `Steel casings for core walls; kentledge blocks for slabs`,
+          `H-beams with panels for core walls; secant piles for slabs`
+        ],
+        correctIndex: 1,
+        explanation: `Core walls advance vertically using hydraulic jump/climbing formwork or continuous slipform, while repetitive floor plates use crane-lifted table (flying) forms and modular high-load shoring towers.`
+      },
+      {
+        id: `q4_3`, tier: 4, topic: `Equipment Certification`, priority: null,
+        question: `Under UAE site supervision and safety practice in the study guide, what are the mandatory third-party certification intervals for general lifting/plant equipment versus man lifts (personnel hoists)?`,
+        options: [
+          `24 months for general equipment; 12 months for man lifts`,
+          `12 months for general lifting/plant equipment; 6 months for man lifts`,
+          `6 months for general equipment; 3 months for man lifts`,
+          `Once upon initial mobilization only`
+        ],
+        correctIndex: 1,
+        explanation: `Third-party safety certification must be renewed every 12 months for general lifting gear and site plant, and every 6 months for man lifts / personnel hoists. Tower cranes must also be operated strictly within their radius-capacity load curve.`
+      },
+      {
+        id: `q4_4`, tier: 4, topic: `CPM Scheduling`, priority: `Priority Q12 & Q14`,
+        question: `What does CPM stand for, what is its primary project management use, and what is the float of any activity on the critical path?`,
+        options: [
+          `Concrete Pouring Method; used to track slump; float = 7 days`,
+          `Critical Path Method; identifies the sequence of activities controlling completion date to plan, monitor, and assess delay; float = 0`,
+          `Critical Project Matrix; used for tender pricing; float = 14 days`,
+          `Cost Performance Metric; used for rebar billing; float = unlimited`
+        ],
+        correctIndex: 1,
+        explanation: `CPM (Critical Path Method) finds the longest chain of dependent activities controlling the project completion date. Any delay to a critical-path activity directly delays completion because its total float is zero.`
+      },
+      {
+        id: `q4_5`, tier: 4, topic: `SFD & BMD — Simply Supported`, priority: `Priority Q14`,
+        question: `A simply supported beam spans L = 8 m and carries a UDL of w = 2 t/m. What are the support reactions, maximum bending moment, and where does maximum moment occur?`,
+        options: [
+          `Reactions = 16 t each; Max BM = 32 t·m at supports`,
+          `Reactions = 8 t each; Max BM = 16 t·m (sagging) at mid-span where shear force crosses zero`,
+          `Reactions = 4 t each; Max BM = 8 t·m at quarter-span`,
+          `Reactions = 8 t each; Max BM = 64 t·m at mid-span`
+        ],
+        correctIndex: 1,
+        explanation: `Reactions R = wL/2 = (2 × 8)/2 = 8 t at each support. Shear crosses zero at mid-span, producing maximum sagging moment M_max = wL²/8 = (2 × 64)/8 = 16 t·m.`
+      },
+      {
+        id: `q4_6`, tier: 4, topic: `SFD & BMD — Continuous Beam`, priority: `Priority Q14`,
+        question: `Two continuous 6 m spans carry a uniform load of w = 3 t/m. What are the middle support reaction and the hogging moment over the middle support?`,
+        options: [
+          `Middle reaction = 18.0 t; Hogging moment = 9.0 t·m`,
+          `Middle reaction = 22.5 t (10wL/8); Hogging moment = 13.5 t·m (wL²/8)`,
+          `Middle reaction = 13.5 t; Hogging moment = 22.5 t·m`,
+          `Middle reaction = 9.0 t; Hogging moment = 6.75 t·m`
+        ],
+        correctIndex: 1,
+        explanation: `For two equal continuous spans under UDL: interior reaction R_mid = 10wL/8 = (10 × 3 × 6)/8 = 22.5 t, and hogging (negative) bending moment over the interior support = wL²/8 = (3 × 36)/8 = 13.5 t·m.`
+      },
+      {
+        id: `q4_7`, tier: 4, topic: `Stirrups, Steel Tests & Material Constants`, priority: null,
+        question: `What are the four site purposes of stirrups (rings), and what is the modular ratio Es / Ec using the study guide elastic moduli?`,
+        options: [
+          `Hold bars, resist buckling, resist shear, maintain cover; Es/Ec = 2,100 / 140 = 15`,
+          `Increase slump, resist torsion only, replace couplers, anchor formwork; Es/Ec = 10`,
+          `Prevent carbonation, increase cover, resist axial load, support ducts; Es/Ec = 20`,
+          `Hold bars and resist shear only; Es/Ec = 7.5`
+        ],
+        correctIndex: 0,
+        explanation: `Stirrups perform 4 functions: (1) hold vertical/longitudinal bars in position, (2) resist bar buckling, (3) resist shear force, and (4) maintain concrete cover. Using notes values: Es = 2,100 t/cm² and Ec = 140 t/cm², so Es/Ec = 15.`
+      },
+
+      /* TIER 5 (7 questions — Exam Traps & Priorities) */
+      {
+        id: `q5_1`, tier: 5, topic: `Trap: Lateral Earth Pressure`, priority: `Trap #1`, trapFlag: true,
+        question: `Topic 4 of the crib sheet prints Kp = 0.33 and Ka = 1/Kp = 3 for φ = 30°, and omits Ka from the surcharge force. What is the correct geotechnical rule?`,
+        options: [
+          `The crib sheet is right: active earth pressure is 3 times vertical pressure`,
+          `Labels are swapped: Active Ka = 0.33 and Passive Kp = 3.0; furthermore, uniform surcharge force is normally multiplied by Ka`,
+          `Both Ka and Kp equal 1.0 in sandy soils`,
+          `Passive pressure is always smaller than active pressure`
+        ],
+        correctIndex: 1,
+        explanation: `Active pressure acts when a retaining wall yields away from soil (Ka = (1−sin30°)/(1+sin30°) = 0.33). Passive resistance acts when pushed into soil (Kp = 3.0). Additionally, lateral surcharge pressure is q × Ka.`
+      },
+      {
+        id: `q5_2`, tier: 5, topic: `Trap: Concrete Temperature & Cover`, priority: `Trap #6`, trapFlag: true,
+        question: `Set 1 notes state a maximum concrete placement temperature of 34 °C. How does this compare with standard UAE / Dubai project specifications?`,
+        options: [
+          `UAE specs allow up to 40 °C in summer`,
+          `Most UAE / Dubai project specifications cap fresh concrete placement temperature at 32 °C (not 34 °C)`,
+          `UAE specs require concrete above 35 °C`,
+          `There is no temperature limit if GGBS is used`
+        ],
+        correctIndex: 1,
+        explanation: `While the Set 1 crib sheet cites 34 °C, standard Dubai/UAE project specifications enforce a stricter 32 °C maximum fresh concrete temperature using chilled water, ice, shaded aggregates, and night pours.`
+      },
+      {
+        id: `q5_3`, tier: 5, topic: `Trap: Cylinder vs. Core Criteria`, priority: `Trap #4`, trapFlag: true,
+        question: `Worked Example A in the notes accepts 3 cast cylinders if average ≥ 85% and lowest ≥ 75% of specified grade. What is the engineering discrepancy here?`,
+        options: [
+          `Cast cylinders actually require ≥ 120% average`,
+          `The 85% average / 75% minimum rule is standard acceptance criteria for drilled concrete CORES from hardened structures, not standard cast cylinders`,
+          `Cylinders are tested at 3 days instead of 28 days`,
+          `Cast cylinders use the 0.8 factor in reverse`
+        ],
+        correctIndex: 1,
+        explanation: `Standard BS/ACI rules for drilled cores allow 85% average / 75% single minimum (accounting for coring disturbance and in-situ compaction), whereas standard molded test cylinders/cubes must meet or exceed 100% characteristic design criteria.`
+      },
+      {
+        id: `q5_4`, tier: 5, topic: `Trap: Water pH & Poisson's Ratio`, priority: `Trap #8 & #9`, trapFlag: true,
+        question: `Spot the two misprints in Topic 9 of the study notes regarding mixing water pH (at 25 °C) and steel Poisson's ratio (μ):`,
+        options: [
+          `Notes print pH = 14 and steel μ = 0.50`,
+          `Notes misprint pH = 0.0 (should be near neutral ~7.0) and list steel μ = 0.25 (standard practice is 0.30)`,
+          `Notes print pH = 7.0 and steel μ = 0.30 correctly`,
+          `Notes state steel μ = 0.15 and concrete μ = 0.30`
+        ],
+        correctIndex: 1,
+        explanation: `Mixing water pH printed as 0.0 is an OCR/copy error (potable mixing water is near neutral pH ≈ 7; pH 0 would be battery acid). Steel's standard Poisson's ratio is 0.30 rather than 0.25.`
+      },
+      {
+        id: `q5_5`, tier: 5, topic: `Trap: Admixture Naming`, priority: `Trap #10`, trapFlag: true,
+        question: `Topic 9 lists "calcium nitrates" as a corrosion inhibitor and "silica" under plasticisers. What are the actual engineering designations?`,
+        options: [
+          `Sodium sulphate as inhibitor and bentonite as plasticiser`,
+          `Calcium nitrite is the corrosion inhibitor; micro-silica is a pozzolanic densifier (whereas Febflow / superplasticisers provide workability)`,
+          `Calcium carbonate as inhibitor and Pudlo as accelerator`,
+          `Silica fume is strictly a set retarder`
+        ],
+        correctIndex: 1,
+        explanation: `Calcium nitrite (not nitrate) passivates reinforcing steel against chloride-induced corrosion. Micro-silica (silica fume) increases strength and impermeability as a densifier, rather than acting as a plasticiser.`
+      },
+      {
+        id: `q5_6`, tier: 5, topic: `Trap: Cube Criteria & Arithmetic`, priority: `Trap #2 & #3`, trapFlag: true,
+        question: `How do the DM notes cube acceptance rules (Fc + 2 mean; Fc − 3 pair) differ from British Standard (BS) compliance rules?`,
+        options: [
+          `BS rules require mean ≥ Fc + 10 and reject if any cube < Fc`,
+          `BS practice typically requires mean of 4 ≥ Fc + 3 N/mm² and any single cube ≥ Fc − 3 N/mm² (whereas the notes test Fc + 2 mean and pair average ≥ Fc − 3)`,
+          `BS only tests 2 cubes per 500 m³`,
+          `There is no difference between the notes and BS rules`
+        ],
+        correctIndex: 1,
+        explanation: `Know both: for the exam question replicating Worked Example B, check overall mean ≥ Fc + 2 and pair averages ≥ Fc − 3; on UAE sites following BS EN 206 / BS 5328, verify mean of 4 ≥ Fc + 3 and every individual cube ≥ Fc − 3.`
+      },
+      {
+        id: `q5_7`, tier: 5, topic: `Trap: Raft Drawing & PMBOK`, priority: `Trap #11 & #12`, trapFlag: true,
+        question: `In Priority Q5 (Raft section) and Topic 13 (PM knowledge areas), what two discrepancies appear in the original notes?`,
+        options: [
+          `Raft question asks for Φ25 @ 100 bottom steel while the sketch labels Φ25 @ 200; Topic 13 lists 9 PM knowledge areas while later PMBOK adds Stakeholder Management (10th)`,
+          `Raft question asks for Φ12 @ 300; Topic 13 lists 5 knowledge areas`,
+          `Raft sketch omits cover; Topic 13 omits Cost and Time`,
+          `Both items contain no discrepancies`
+        ],
+        correctIndex: 0,
+        explanation: `Always follow the stated problem parameter (Φ25 @ 100) rather than the inconsistent sketch label (Φ25 @ 200). Likewise, remember the 9 classic knowledge areas for notes-based questions plus Stakeholder Management as the 10th.`
+      }
+    ];
+
+    /* 25-QUESTION MOCK EXAM — Reconstructed directly from Study Guide Set 1 Answer Key (Q1–Q25) */
+    const MOCK_EXAM_QUESTIONS = [
+      { id: `m1`, tier: 1, question: `1. Groundwater is below the excavation level in cohesive soil for a 2-basement building. Which shoring pile system is suitable?`, options: [`Contiguous piles`, `Secant piles`, `Diaphragm wall`, `Soldier piles`], correctIndex: 0, explanation: `Contiguous piles suit cohesive soils above the water table up to 2 basements.` },
+      { id: `m2`, tier: 1, question: `2. What clear gap is left between adjacent contiguous shoring piles?`, options: [`0 cm (interlocking)`, `5 to 7.5 cm`, `15 to 20 cm`, `25 to 30 cm`], correctIndex: 1, explanation: `Contiguous piles leave a 5 to 7.5 cm gap between reinforced piles.` },
+      { id: `m3`, tier: 1, question: `3. Calculate the minimum center-to-center spacing for 800 mm diameter friction piles.`, options: [`1.6 m (2Φ)`, `2.0 m (2.5Φ)`, `2.4 m (3Φ)`, `4.0 m (5Φ)`], correctIndex: 2, explanation: `Friction piles require 3Φ to 5Φ spacing (minimum 1 m): 3 × 0.8 m = 2.4 m.` },
+      { id: `m4`, tier: 1, question: `4. What percentage of working piles on a project undergo a static load test?`, options: [`0.5%`, `1%`, `5%`, `100%`], correctIndex: 1, explanation: `Static load testing applies to 1% of piles (Dynamic 5%, Integrity 100%).` },
+      { id: `m5`, tier: 1, question: `5. A working pile has a design load of 300 t. What is the maximum test load applied during its static load test?`, options: [`300 t`, `375 t`, `450 t`, `600 t`], correctIndex: 2, explanation: `Working-pile static test load = 1.5 × design load = 1.5 × 300 = 450 t.` },
+      { id: `m6`, tier: 1, question: `6. What is the total duration of the four-cycle static pile load test?`, options: [`12 hours`, `18 hours`, `23 hours`, `48 hours`], correctIndex: 2, explanation: `Cycles 1–4 (80 + 90 + 1,100 + 110 min) equal 1,380 minutes = 23 hours.` },
+      { id: `m7`, tier: 1, question: `7. Which piles require sonic cross-hole integrity testing?`, options: [`All piles regardless of length`, `Piles longer than 30 m`, `Friction piles shorter than 15 m`, `Only tension piles`], correctIndex: 1, explanation: `Sonic testing is specified for piles longer than 30 m to verify full-length soundness.` },
+      { id: `m8`, tier: 1, question: `8. What is the primary function of bentonite slurry during bored pile drilling?`, options: [`Increases concrete strength`, `Stops the sides of the bore collapsing`, `Acts as a corrosion inhibitor`, `Replaces the reinforcement cage`], correctIndex: 1, explanation: `Bentonite stabilizes the borehole walls and prevents soil collapse.` },
+      { id: `m9`, tier: 1, question: `9. What is the minimum projection of pile reinforcement bars into the pile cap?`, options: [`At least 30 cm`, `At least 45 cm`, `At least 60 cm`, `At least 100 cm`], correctIndex: 2, explanation: `Pile vertical bars must project at least 60 cm into the pile cap.` },
+      { id: `m10`, tier: 2, question: `10. Grade 35 N concrete gives three cylinder results: 27, 30, and 33 N/mm². Under the study guide cylinder rule (avg ≥ 85%, min ≥ 75%), what is the decision?`, options: [`Accept: average 30 ≥ 29.75 and lowest 27 ≥ 26.25`, `Reject: lowest cylinder is below 35`, `Reject: average is below 35`, `Retest after 56 days`], correctIndex: 0, explanation: `0.85 × 35 = 29.75 (avg 30 passes); 0.75 × 35 = 26.25 (lowest 27 passes).` },
+      { id: `m11`, tier: 2, question: `11. Grade 30 N/mm² concrete gives four cube results: 25, 28, 35, and 40 N/mm². Using the notes cube rule, accept or reject?`, options: [`Accept: overall mean 32 ≥ 32`, `Reject: Pair 1 average 26.5 is below 27 (30 − 3)`, `Accept: Pair 2 is 37.5`, `Reject: single cube must exceed 32`], correctIndex: 1, explanation: `Pair 1 (25+28)/2 = 26.5 < 27 (Fc − 3), so the batch is rejected.` },
+      { id: `m12`, tier: 2, question: `12. A 150 mm concrete cube crushes at 45 N/mm². What is its equivalent cylinder strength?`, options: [`32 N/mm²`, `36 N/mm²`, `40 N/mm²`, `56 N/mm²`], correctIndex: 1, explanation: `Cylinder strength = 0.8 × cube strength = 0.8 × 45 = 36 N/mm².` },
+      { id: `m13`, tier: 2, question: `13. During a slab load test, total deflection is 10 mm and recovery after unloading is 8 mm. Does the slab pass?`, options: [`Fail (less than 90%)`, `Pass (80% recovery, more than 75%)`, `Retest required`, `Demolish immediately`], correctIndex: 1, explanation: `Recovery = 8/10 = 80% > 75%, so the slab passes.` },
+      { id: `m14`, tier: 2, question: `14. Under Set 1 rules, after how many days may slab soffit formwork be struck if the props are also removed?`, options: [`2 days`, `7 days`, `14 days`, `21 days`], correctIndex: 2, explanation: `Soffits with props left in place: 7 days; soffits with props removed: 14 days.` },
+      { id: `m15`, tier: 2, question: `15. What concrete cover is specified for footings and piles?`, options: [`2.5 cm`, `3.5 cm`, `5.0 cm`, `7.5 cm`], correctIndex: 3, explanation: `Footings and piles require 7.5 cm (75 mm) concrete cover.` },
+      { id: `m16`, tier: 2, question: `16. What is the maximum concrete temperature listed in the Set 1 hot-weather notes? (Check UAE 32 °C spec too)`, options: [`28 °C`, `30 °C`, `34 °C`, `38 °C`], correctIndex: 2, explanation: `Set 1 states 34 °C (though UAE project specs frequently enforce 32 °C).` },
+      { id: `m17`, tier: 2, question: `17. Calculate the Target Mean Strength (Fm) for Grade 35 N/mm² concrete using K = 1.64 and S = 6.1 N/mm².`, options: [`38 N/mm²`, `41 N/mm²`, `45 N/mm²`, `50 N/mm²`], correctIndex: 2, explanation: `Fm = 35 + (1.64 × 6.1) = 45.0 N/mm².` },
+      { id: `m18`, tier: 3, question: `18. What is the typical ordinary reinforcement density in a post-tensioned (PT) slab?`, options: [`30 to 40 kg/m³`, `60 to 65 kg/m³`, `100 to 120 kg/m³`, `160 to 185 kg/m³`], correctIndex: 1, explanation: `PT slabs average 60 to 65 kg/m³ of conventional rebar.` },
+      { id: `m19`, tier: 3, question: `19. When is initial stressing applied to a post-tensioned slab, and at what concrete cube strength?`, options: [`After 6 hours at 5 N`, `After 16 to 24 hours, at 9 to 12 N`, `After 4 days at 25 N`, `After 28 days at 40 N`], correctIndex: 1, explanation: `Initial stressing occurs 16–24 hours after casting once cubes reach 9–12 N/mm².` },
+      { id: `m20`, tier: 2, question: `20. Which admixture is cited in the study notes as a concrete densifier that increases strength?`, options: [`Pudlo`, `Micro silica`, `Febflow`, `Calcium nitrite`], correctIndex: 1, explanation: `Micro silica acts as a densifier to boost strength and impermeability.` },
+      { id: `m21`, tier: 3, question: `21. In a raft foundation, where is the additional TOP reinforcement placed?`, options: [`Directly under columns`, `Between columns (mid-span)`, `Only in pile caps`, `Along bottom blinding`], correctIndex: 1, explanation: `Upward soil pressure creates top tension at mid-span between columns.` },
+      { id: `m22`, tier: 3, question: `22. What lap splice length is permitted for a 40 mm (D40) reinforcing bar?`, options: [`40Φ (1.6 m)`, `50Φ (2.0 m)`, `60Φ (2.4 m)`, `None; couplers only`], correctIndex: 3, explanation: `40 mm bars must not be lap-spliced; use mechanical couplers only.` },
+      { id: `m23`, tier: 1, question: `23. What is the standard borehole layout spacing for building soil investigations?`, options: [`Every 10 m in each direction`, `Every 20 m in each direction`, `Every 30 m in each direction`, `Every 50 m in each direction`], correctIndex: 1, explanation: `Buildings require 1 borehole every 20 m in each direction (roads: every 30 m).` },
+      { id: `m24`, tier: 2, question: `24. What is the standard thickness of a typical external structural/masonry block wall (or concrete block unit width) cited in exam questions?`, options: [`10 cm`, `15 cm`, `20 cm`, `30 cm`], correctIndex: 2, explanation: `Standard 20 cm (200 mm) blockwork is the benchmark masonry thickness.` },
+      { id: `m25`, tier: 4, question: `25. A simply supported beam spans 6 m and carries a UDL of 4 t/m. Find the support reactions and maximum bending moment.`, options: [`Reactions 6 t each; moment 9 t·m`, `Reactions 12 t each; moment 18 t·m`, `Reactions 12 t each; moment 36 t·m`, `Reactions 24 t each; moment 18 t·m`], correctIndex: 1, explanation: `R = (4 × 6)/2 = 12 t each; M_max = (4 × 6²)/8 = 144/8 = 18 t·m.` }
+    ];
+
+    /* 42 FLASHCARDS ACROSS ALL 5 TIERS */
+    const FLASHCARDS = [
+      { id: `fc1`, tier: 1, priority: `Priority Q1`, q: `Name all 5 shoring systems and when each is used.`, a: `1) Contiguous piles: GWL below excavation, cohesive soil, ≤2 basements, 5–7.5 cm gap.\n2) Secant piles: Below GWL, non-cohesive soil, ≤3 basements, interlocking (plain first, reinforced cuts in).\n3) Diaphragm walls: Deep excavation below GWL (continuous RC wall).\n4) Soldier piles: Sewage pits & trenches.\n5) H-beams + concrete panels: Shallow ≤1 basement (≤5–6 m).` },
+      { id: `fc2`, tier: 1, priority: null, q: `Pile spacing rules: General, End Bearing, and Friction piles (Φ = pile diameter).`, a: `General: 2Φ to 5Φ.\nEnd bearing: 2Φ to 2.5Φ (min 0.75 m).\nFriction: 3Φ to 5Φ (min 1.0 m).\nPenetration into bearing stratum: 2Φ to 4Φ.` },
+      { id: `fc3`, tier: 1, priority: null, q: `Maximum accepted pile position deviation & what happens if exceeded.`, a: `Maximum accepted deviation = 7 cm. Beyond 7 cm, the pile cap must be redesigned.` },
+      { id: `fc4`, tier: 1, priority: null, q: `CFA (Continuous Flight Auger) vs. Casing bored piles: key difference and tremie rule.`, a: `CFA pumps concrete through the hollow auger before withdrawing it, then vibrates/hammers the cage into wet concrete (used when bentonite water is unavailable). Casing method lowers cage first, then pours via tremie kept ≥ 1 m embedded.` },
+      { id: `fc5`, tier: 1, priority: null, q: `Why keep a bored pile casing full of water above GWL, and what does bentonite do?`, a: `Keeping water ≥ GWL prevents base boiling (upward seepage loosening the bearing stratum). Bentonite stabilizes borehole sides so soil does not collapse.` },
+      { id: `fc6`, tier: 1, priority: `Priority Q2`, q: `Give the 4 pile tests and their exact percentages / length triggers.`, a: `Static load test: 1% of piles (23 hrs, 1.5×P via kentledge).\nDynamic load test: 5% of piles.\nIntegrity test: 100% (all piles).\nSonic test: Piles > 30 m long (checks full section for cracks/soil inclusions).` },
+      { id: `fc7`, tier: 1, priority: `Priority Q2`, q: `4 cycles of the Static Pile Load Test (working pile = 1.5 P).`, a: `Cycle 1 (80 min): 25, 50, 75, 100% × 20m.\nCycle 2 (90 min): 75, 50, 25% × 10m + 0% × 60m.\nCycle 3 (1,100 min): 100% × 360m + 125% × 20m + 150% × 720m.\nCycle 4 (110 min): 125–25% × 10m each + 0% × 60m.\nTotal = 1,380 min (23 hrs). Friction piles tested only after 28 days.` },
+      { id: `fc8`, tier: 1, priority: null, q: `Pile cap rules: soil compaction, bar projection, cap depth, and pile steel ratio.`, a: `Compaction under cap NOT required (load goes via piles). Pile bar projection ≥ 60 cm. Cap depth ≈ 2Φ. Pile rebar ratio = 0.8% of concrete area.` },
+      { id: `fc9`, tier: 1, priority: null, q: `What 5 things does a soil investigation report determine?`, a: `1) Bearing capacity, 2) Foundation type, 3) Cement type, 4) Expected settlement, 5) Water table level.` },
+      { id: `fc10`, tier: 1, priority: null, q: `Plate Bearing Test procedure & Borehole grid spacing.`, a: `Plate (30/45/75 cm square) loaded to 1.5–2× safe load for 1 week; readings every 12 hrs; Safe load = Ultimate / FOS.\nBoreholes: Buildings every 20 m grid (or 1 per 300 m²); Roads every 30 m; Depth = 1.5–2× raft short dimension.` },
+      { id: `fc11`, tier: 1, priority: `Priority Q13`, q: `Three main dewatering methods and where each is used.`, a: `1) Sump / open pumping: shallow excavations, cohesive or low-permeability soil.\n2) Wellpoints: sandy/non-cohesive soils, ~5–6 m lift per stage.\n3) Deep wells: deep excavations with high permeability and large groundwater inflow.` },
+      { id: `fc12`, tier: 2, priority: null, q: `DM Notes Cylinder vs. Cube acceptance rules + Cylinder/Cube conversion.`, a: `Cylinders (notes): Avg ≥ 85% Fc, Lowest ≥ 75% Fc.\nCubes (notes): Mean of 4 ≥ Fc + 2, Each pair avg ≥ Fc − 3.\nRelation: Cylinder strength = 0.8 × Cube strength.` },
+      { id: `fc13`, tier: 2, priority: null, q: `Slab Load Test (when cubes fail): load formula and pass/fail rule.`, a: `Load = max(1.5 L.L + D.L, 1.25(L.L + D.L)). Measure deflection and unloading recovery. Pass if recovery > 75%. If < 75%, repeat once; demolish if it fails twice.` },
+      { id: `fc14`, tier: 2, priority: null, q: `Slump values by structural element (and plasticiser vs. water check).`, a: `Foundations: 2–3 in | Slabs & beams: 2–4 in | Columns: 3–5 in | Piles: 6–8 in (150 ± 25 mm).\nExcess water slumps non-cohesively; plasticiser (Febflow) stays cohesive.` },
+      { id: `fc15`, tier: 2, priority: null, q: `Formwork striking times (Set 1) & Concrete cover values.`, a: `Striking: Side forms 2 days | Soffits (props kept) 7 days | Soffits (props removed) 14 days | 2 m Cantilever 21 days.\nCover: Beams/slabs 2–3 cm | Columns 3–3.5 cm | Footings/piles 7.5 cm.` },
+      { id: `fc16`, tier: 2, priority: null, q: `Hot-weather concreting precautions & 30N piling mix example.`, a: `Precautions: Cover water tank & aggregate, spray shutters, cover & cure, cast at night, add ice, max temp 34 °C (UAE specs often 32 °C).\n30N piling mix: 400 kg/m³ cement, 180 L water (w/c = 0.45), slump 150 ± 25 mm.` },
+      { id: `fc17`, tier: 2, priority: null, q: `Target Mean Strength (Fm) formula & values for Fc = 30, 35, 40 N/mm².`, a: `Fm = Fc + K × S (K = 1.64, S = 6.1 N/mm², so K×S ≈ 10.0 N/mm²).\nFc 30 → Fm 40 | Fc 35 → Fm 45 | Fc 40 → Fm 50 N/mm².` },
+      { id: `fc18`, tier: 2, priority: null, q: `5 hardened concrete tests & 7 factors that damage concrete.`, a: `Tests: Cube/cyl crushing, Core (destructive), Load test, Rebound hammer, Ultrasonic (homogeneity/cracks).\nDamage: Acids/alkalis, organic matter, sulphates, moisture/fumes, rebar rust, poor manufacture, poor loading.` },
+      { id: `fc19`, tier: 2, priority: null, q: `What is carbonation and how is it resisted?`, a: `Atmospheric CO₂ reacts with Ca(OH)₂ in cement paste, lowering alkalinity that protects steel and causing rebar corrosion. Resisted in the notes by increasing cement content.` },
+      { id: `fc20`, tier: 2, priority: null, q: `Mixing water salt limits & Block crushing strengths.`, a: `Water: SO₃ ≤ 0.1% (1,000 ppm), Cl ≤ 0.05% (500 ppm), CO₃ ≤ 0.1% (1,000 ppm), Organic = 0.0.\nBlocks: Solid = 7 N | Hurdy = 5 N | Hollow = 4.5 N.` },
+      { id: `fc21`, tier: 2, priority: `Priority Q4`, q: `List the 6 common concrete admixtures, purposes, and exam examples.`, a: `1) Waterproofing (Pudlo, ash) — basements/pools.\n2) Densifier (Micro silica) — strength.\n3) Corrosion inhibitor (Calcium nitrite) — steel rust.\n4) Plasticiser (Febflow) — workability.\n5) GGBS — lower heat, chloride/sulphate resistance (use OPC).\n6) Retarders / Accelerators — set time.` },
+      { id: `fc22`, tier: 2, priority: null, q: `List 12 mandatory items on a ready-mix concrete delivery note.`, a: `Date, truck no., supplier, main contractor, site/location, concrete type & temp, grade, slump, quantity, truck departure time, admixture info, cement quantity.` },
+      { id: `fc23`, tier: 3, priority: `Priority Q5 & Q7`, q: `Golden rule for reinforcement detailing: extra steel vs. splices in rafts and slabs.`, a: `Extra steel goes where B.M. is HIGHEST; splices go where B.M. is LOWEST (staggered).\nRaft: extra bottom under columns, extra top mid-span; top splices at columns, bottom splices mid-span.\nSuspended slab: exact opposite.` },
+      { id: `fc24`, tier: 3, priority: `Priority Q6`, q: `Lap splice rule for a 40 mm (D40) reinforcing bar.`, a: `No lap splice is permitted for D40 bars. Use mechanical couplers only.` },
+      { id: `fc25`, tier: 3, priority: `Priority Q10`, q: `Beam-column connection detailing in a high-rise seismic zone.`, a: `Continue column stirrups through the joint core; close up column stirrups for 1 m above and 1 m below the joint; close up beam stirrups near supports over L/4 (or more safely L/3).` },
+      { id: `fc26`, tier: 3, priority: `Priority Q11`, q: `Plan & section detailing for a 3-pile cap.`, a: `Plan: triangular cap, piles 2.5Φ–3Φ c/c, column at centroid, 3 main bottom bands pile-to-pile + light bottom mesh + top mesh + perimeter side bars.\nSection: 60 cm pile bar projection, depth ≈ 2Φ, column starters bent onto bottom mat, 7.5 cm cover, blinding below.` },
+      { id: `fc27`, tier: 3, priority: null, q: `Parametric slab rebar densities (kg/m³) for estimating.`, a: `Solid slab: 100–120 kg/m³\nFlat / Waffle / Hurdy slab: 160–185 kg/m³\nPaneled beam slab: 150–180 kg/m³\nPost-tension slab: 60–65 kg/m³\nHollow core: Cables.` },
+      { id: `fc28`, tier: 3, priority: `Priority Q3`, q: `Post-tensioning principle & 3 reasons ordinary rebar is still needed.`, a: `Principle: internal compression (like domes) allows large spans, lower cost, faster schedule.\nOrdinary rebar needed for: 1) hair crack control, 2) negative moment over columns, 3) punching/shear.` },
+      { id: `fc29`, tier: 3, priority: `Priority Q3`, q: `PT terms: Pour strip, Duct, Anchors, Flowers, Grout, and PT Classes 1–3.`, a: `Pour strip: ≤ 30 m spacing for shortening.\nDuct: follows BMD on fixed chairs.\nAnchors: edge stressing heads.\nFlowers: splayed dead-end strands gripping concrete (no duct).\nGrout: bonds steel & concrete.\nClasses: 1 = no cracks (tanks), 2 = limited, 3 = allowed.` },
+      { id: `fc30`, tier: 3, priority: `Priority Q3`, q: `Post-tensioning stressing sequence & strength threshold.`, a: `1) Initial stressing at 16–24 hrs (cubes 9–12 N/mm²).\n2) Final stressing at ~4 days.\n3) Formwork removal (if unloaded).\n4) Grouting last. (Large slabs stressed both ends; small slabs one end.)` },
+      { id: `fc31`, tier: 4, priority: `Priority Q8`, q: `Structural systems used in high-rise buildings.`, a: `Shear walls & central cores, rigid moment frames, framed-tube structures, and outrigger/belt-truss systems resisting lateral wind and seismic loads.` },
+      { id: `fc32`, tier: 4, priority: `Priority Q9`, q: `High-rise formwork and scaffolding systems for slabs vs. core walls.`, a: `Core walls: self-climbing / jump formwork or slipform.\nFloor slabs: crane-lifted flying table forms and modular high-capacity aluminum/steel shoring systems.` },
+      { id: `fc33`, tier: 4, priority: null, q: `Third-party equipment certification intervals & tower crane check.`, a: `General lifting/plant equipment: every 12 months.\nMan lifts / personnel hoists: every 6 months.\nTower cranes: verify capacity against radius on the crane load curve.` },
+      { id: `fc34`, tier: 4, priority: null, q: `8 essential site engineering instruments/equipment + 5 steel rebar tests.`, a: `Site tools: Slump cone, cube moulds, theodolite, thermometer, measuring tape, staff & level, micrometer, scale.\nSteel tests: Tension, bend & re-bend, chemical, yield, strain.` },
+      { id: `fc35`, tier: 4, priority: null, q: `4 purposes of stirrups (rings) & Material mechanical constants (E, α, μ).`, a: `Stirrups: hold vertical bars, resist buckling, resist shear, maintain cover.\nEc = 140 t/cm², Es = 2,100 t/cm² (ratio 15).\nα: concrete 1.0×10⁻⁵, steel 1.2×10⁻⁵.\nμ: concrete 0.15, steel 0.25 (std 0.30).` },
+      { id: `fc36`, tier: 4, priority: `Priority Q12 & Q14`, q: `Meaning & use of CPM + Critical Path float.`, a: `Critical Path Method identifies the activities controlling the project finish date; used to plan, monitor progress, and assess delay. Critical-path float = 0.` },
+      { id: `fc37`, tier: 4, priority: `Priority Q14`, q: `SFD & BMD formulas for Simply Supported vs. 2-Span Continuous UDL beams.`, a: `Simply supported (L, w): R = wL/2, Max Sagging M = wL²/8 at mid-span (where SF = 0).\n2-Span Continuous (L, w): Middle reaction = 10wL/8, Hogging M at middle support = wL²/8.` },
+      { id: `fc38`, tier: 5, priority: `Trap #1 & #6`, q: `Verify Trap: Lateral earth pressure labels (Ka/Kp) & UAE Hot Weather Temp.`, a: `Notes swap Kp=0.33 and Ka=3 — standard is Active Ka = 0.33, Passive Kp = 3.0 (and surcharge × Ka).\nNotes cite 34 °C max concrete temp; most UAE/Dubai specs enforce 32 °C.` },
+      { id: `fc39`, tier: 5, priority: `Trap #3 & #4`, q: `Verify Trap: Cylinder 85/75% rule & Cube BS vs. Notes criteria.`, a: `85% avg / 75% min applies to drilled CORES, not cast cylinders.\nBS cubes typically require mean ≥ Fc+3 & single ≥ Fc−3 (notes use mean ≥ Fc+2 & pair avg ≥ Fc−3).` },
+      { id: `fc40`, tier: 5, priority: `Trap #7`, q: `Verify Trap: 4 Pile Settlement Limits listed in Topic 3.`, a: `Notes list 4 limits without stating context: 6 to 8 mm, 1.5 mm/hr, 10% of pile diameter, and 25 mm "code" max. Verify project spec (typically working load vs. ultimate test).` },
+      { id: `fc41`, tier: 5, priority: `Trap #8, #9, #10`, q: `Verify Trap: Water pH, Steel μ, and Admixture typos in Topic 9.`, a: `Water pH printed as 0.0 (misprint for ~7.0 neutral); Steel μ = 0.25 (standard 0.30); "calcium nitrates" → calcium nitrite; "silica" listed as plasticiser → micro-silica is a densifier.` },
+      { id: `fc42`, tier: 5, priority: `Trap #11 & #12`, q: `Verify Trap: Raft Q5 spacing inconsistency & PMBOK knowledge areas.`, a: `Q5 asks for Φ25 @ 100 bottom steel while the sketch prints Φ25 @ 200 (follow the question text). Topic 13 lists 9 PM areas; modern PMBOK adds Stakeholder Management (10th).` }
+    ];
+
+    /* NUMERICAL CODE LIMITS REFERENCE DATA */
+    const CODE_LIMITS = [
+      { cat: `Shoring & Geotechnics`, item: `Contiguous piles gap & depth`, val: `5 to 7.5 cm gap; ≤ 2 basements`, note: `Cohesive soil; GWL deeper than excavation; all piles reinforced.` },
+      { cat: `Shoring & Geotechnics`, item: `Secant piles depth & sequence`, val: `0 cm (interlock); ≤ 3 basements`, note: `Non-cohesive soil below GWL; plain pile cast first, reinforced cuts in.` },
+      { cat: `Shoring & Geotechnics`, item: `H-beams with concrete panels`, val: `≤ 1 basement (max 5 to 6 m)`, note: `Shallow excavations only.` },
+      { cat: `Shoring & Geotechnics`, item: `Borehole grid & depth`, val: `Buildings 20 m (or 300 m²); Roads 30 m`, note: `Depth = 1.5 to 2 × short dimension of raft.` },
+      { cat: `Shoring & Geotechnics`, item: `Plate bearing test load & duration`, val: `1.5–2× safe load for 1 week`, note: `Plates 30/45/75 cm; readings every 12 hours.` },
+      { cat: `Piles & Testing`, item: `End bearing vs. Friction spacing`, val: `End: 2–2.5Φ (≥0.75 m) | Friction: 3–5Φ (≥1 m)`, note: `General spacing 2Φ to 5Φ; bearing penetration 2Φ to 4Φ.` },
+      { cat: `Piles & Testing`, item: `Max pile position deviation`, val: `7 cm`, note: `Beyond 7 cm, pile cap must be redesigned.` },
+      { cat: `Piles & Testing`, item: `Tremie pipe min embedment`, val: `≥ 1.0 m`, note: `Keep casing full of water ≥ GWL to prevent base boiling.` },
+      { cat: `Piles & Testing`, item: `Pile testing frequencies`, val: `1% Static | 5% Dynamic | 100% Integrity`, note: `Sonic logging required for all piles > 30 m long.` },
+      { cat: `Piles & Testing`, item: `Static load test duration & max load`, val: `23 hrs (1,380 min) at 1.5 × P`, note: `4 cycles via kentledge; friction piles tested only after 28 days.` },
+      { cat: `Piles & Testing`, item: `Pile cap depth, projection & steel`, val: `Depth ≈ 2Φ | Projection ≥ 60 cm | 0.8% steel`, note: `Compaction under pile cap not required.` },
+      { cat: `Concrete & Mix Limits`, item: `Target mean strength (Fm)`, val: `Fm = Fc + 1.64 × 6.1 (≈ Fc + 10 N/mm²)`, note: `K = 1.64, standard deviation S = 6.1 N/mm².` },
+      { cat: `Concrete & Mix Limits`, item: `Cylinder / Cube conversion & criteria`, val: `Cyl = 0.8 × Cube`, note: `Notes Cyl: avg≥85%, min≥75%. Notes Cube: avg≥Fc+2, pair≥Fc−3.` },
+      { cat: `Concrete & Mix Limits`, item: `Slab load test load & recovery`, val: `max(1.5LL+DL, 1.25(LL+DL)); > 75% recovery`, note: `Repeat once if < 75%; demolish on second failure.` },
+      { cat: `Concrete & Mix Limits`, item: `Slump by structural element`, val: `Fdn 2–3" | Slab/Beam 2–4" | Col 3–5" | Pile 6–8"`, note: `30N piling mix: 400 kg/m³ cement, 180 L water (w/c 0.45), 150±25 mm.` },
+      { cat: `Concrete & Mix Limits`, item: `Max concrete placement temperature`, val: `34 °C (Notes) / 32 °C (UAE Spec)`, note: `Ice in water, shaded aggregates, night pours, spray shutters.` },
+      { cat: `Concrete & Mix Limits`, item: `Mixing water chemical limits`, val: `SO₃ ≤ 1,000 ppm | Cl ≤ 500 ppm | CO₃ ≤ 1,000 ppm`, note: `Organic matter = 0.0; pH ≈ 7.0 (0.0 misprint in notes).` },
+      { cat: `Concrete & Mix Limits`, item: `Masonry block crushing strengths`, val: `Solid 7 N | Hurdy 5 N | Hollow 4.5 N`, note: `Standard external block wall thickness 20 cm.` },
+      { cat: `Cover, Striking & Rebar`, item: `Formwork striking times (Set 1)`, val: `Sides 2d | Soffit+props 7d | No props 14d | Cant 21d`, note: `Cantilever benchmark is 2 m projection.` },
+      { cat: `Cover, Striking & Rebar`, item: `Concrete cover (Set 1)`, val: `Beam/Slab 2–3 cm | Col 3–3.5 cm | Fdn/Pile 7.5 cm`, note: `Maintained by stirrups and spacer blocks.` },
+      { cat: `Cover, Striking & Rebar`, item: `40 mm (D40) bar splice rule`, val: `No lap splice — Couplers only`, note: `Splices must be staggered in minimum-moment zones.` },
+      { cat: `Cover, Striking & Rebar`, item: `Seismic beam-column joint stirrups`, val: `Col: ±1 m from joint | Beam: L/4 or L/3`, note: `Column stirrups must continue through the joint core.` },
+      { cat: `Slabs, PT & PM Benchmarks`, item: `Slab rebar density benchmarks`, val: `Solid 100–120 | Flat/Waffle/Hurdy 160–185 | PT 60–65 kg/m³`, note: `Paneled beam slab: 150–180 kg/m³.` },
+      { cat: `Slabs, PT & PM Benchmarks`, item: `Post-tensioning stressing & pour strip`, val: `Init: 16–24h (9–12 N) | Final: ~4d | Strip ≤ 30 m`, note: `Grouting carried out last; Class 1 allows zero cracks.` },
+      { cat: `Slabs, PT & PM Benchmarks`, item: `Third-party safety certification`, val: `General plant 12 months | Man lifts 6 months`, note: `Check tower crane capacity on radius load curve.` }
+    ];
+
+    /* 13 EXAM TRAP DISCREPANCIES */
+    const EXAM_TRAPS = [
+      { topic: `4. Earth pressure labels`, notes: `Kp = 0.33, Ka = 1/Kp = 3; surcharge not × Ka`, std: `Active Ka = 0.33, Passive Kp = 3.0 (φ=30°); surcharge × Ka`, guide: `Remember swapped labels; use Ka = 0.33 on site.` },
+      { topic: `5. Cube Pair 2 arithmetic`, notes: `Pair 2 (35, 40) printed as 34.5`, std: `(35 + 40) / 2 = 37.5 N/mm²`, guide: `Result stays Rejected because Pair 1 is 26.5 < 27.` },
+      { topic: `5. Cube acceptance rule`, notes: `Mean ≥ Fc + 2; each pair avg ≥ Fc − 3`, std: `BS: Mean of 4 ≥ Fc + 3; any single ≥ Fc − 3`, guide: `Check which rule the exam question specifies.` },
+      { topic: `5. Cylinder acceptance rule`, notes: `Average ≥ 85%, lowest ≥ 75%`, std: `85%/75% is standard for drilled CORES, not cast cylinders`, guide: `Use 85%/75% for DM notes cylinder questions; 100% on site.` },
+      { topic: `5. Slab load test formula`, notes: `Scan unclear: "1 ½ L.L + D.L"`, std: `Read as 1.5 L.L + D.L (vs. 1.25(L.L + D.L))`, guide: `Use greater of the two load combinations.` },
+      { topic: `6. Hot weather max temp`, notes: `Maximum concrete temp = 34 °C`, std: `UAE / Dubai specifications usually cap at 32 °C`, guide: `34 °C for Set 1 mock; 32 °C for Dubai/RAK site specs.` },
+      { topic: `3. Pile settlement limits`, notes: `Lists 6–8 mm, 1.5 mm/hr, 10% Φ, 25 mm "code"`, std: `Limits apply to distinct load stages & pile types`, guide: `Check whether question asks working vs. 1.5×P limit.` },
+      { topic: `9. Mixing water pH`, notes: `pH at 25 °C printed as 0.0`, std: `Mixing water is near neutral (pH ≈ 7.0)`, guide: `Treat 0.0 as a scan/print error.` },
+      { topic: `9. Steel Poisson's ratio`, notes: `Steel μ = 0.25 (Concrete 0.15)`, std: `Steel μ = 0.30 (Concrete 0.15–0.20)`, guide: `Know 0.25 from notes and 0.30 for design.` },
+      { topic: `9. Admixture terminology`, notes: `"Calcium nitrates" inhibitor; "silica" plasticiser`, std: `Calcium nitrite inhibitor; micro-silica is a densifier`, guide: `Febflow is the plasticiser example; micro-silica densifies.` },
+      { topic: `10. Raft Q5 bottom bar spacing`, notes: `Question text: Φ25 @ 100; drawing label: Φ25 @ 200`, std: `Internal inconsistency in original scan`, guide: `Always follow Φ25 @ 100 from the question prompt.` },
+      { topic: `13. PM knowledge areas`, notes: `Lists 9 knowledge areas`, std: `PMBOK later editions add 10th: Stakeholder Management`, guide: `Know the 9 in notes + Stakeholder as 10th.` },
+      { topic: `Set 1 vs. Set 2 variances`, notes: `Minor differences in footing cover, column cover & striking`, std: `Verify project structural spec & Dubai Building Code`, guide: `Use Set 1 figures (7.5 cm, 3–3.5 cm, 7/14d) for Set 1 drills.` }
+    ];
+
+    /* =========================================================================
+       PERSISTENT APPLICATION STATE
+    ========================================================================= */
+    let appState = {
+      activeView: `quizzes`,
+      activeQuizTier: 1,
+      priorityOnly: false,
+      quizIndex: 0,
+      quizAnswers: {},
+      mockIndex: 0,
+      mockAnswers: {},
+      mockFlags: {},
+      mockSubmitted: false,
+      mockBestScore: null,
+      mockSecondsLeft: 2700,
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      knownCards: {},
+      deckOrder: FLASHCARDS.map(function (c) { return c.id; }),
+      activeCalc: `concrete`
+    };
+
+    let mockTimerInterval = null;
+    let mockTimerRunning = false;
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        showGlobalBanner(`Could not save study state to host storage.`, `is-warning`);
+      }
+    }
+
+    function showGlobalBanner(msg, typeClass) {
+      const el = document.getElementById(`global-status-banner`);
+      if (!el) return;
+      el.className = `notice-strip ${typeClass || ''}`;
+      el.textContent = msg;
+      el.style.display = `grid`;
+      setTimeout(function () {
+        if (el) el.style.display = `none`;
+      }, 4500);
+    }
+
+    /* =========================================================================
+       NAVIGATION & KPI HEADER
+    ========================================================================= */
+    function switchView(viewId) {
+      appState.activeView = viewId;
+      const views = [`quizzes`, `mock`, `flashcards`, `reference`, `calculators`];
+      views.forEach(function (v) {
+        const panel = document.getElementById(`view-` + v);
+        const tab = document.getElementById(`tab-btn-` + v);
+        if (panel) panel.classList.toggle(`is-active`, v === viewId);
+        if (tab) tab.classList.toggle(`is-active`, v === viewId);
+      });
+      persistState();
+    }
+
+    function updateKPIStrip() {
+      let mastered = 0;
+      let attempted = 0;
+      PRACTICE_QUIZ.forEach(function (q) {
+        if (typeof appState.quizAnswers[q.id] === `number`) {
+          attempted++;
+          if (appState.quizAnswers[q.id] === q.correctIndex) mastered++;
+        }
+      });
+      const qScoreEl = document.getElementById(`kpi-quiz-score`);
+      const qHelperEl = document.getElementById(`kpi-quiz-helper`);
+      if (qScoreEl) qScoreEl.textContent = mastered + ` / ` + PRACTICE_QUIZ.length;
+      if (qHelperEl) qHelperEl.textContent = attempted === 0 ? `Answer practice questions to track mastery` : attempted + ` attempted (${Math.round((mastered / attempted) * 100)}% accuracy)`;
+
+      const mockEl = document.getElementById(`kpi-mock-best`);
+      const mockHelperEl = document.getElementById(`kpi-mock-helper`);
+      if (mockEl) mockEl.textContent = appState.mockBestScore !== null ? appState.mockBestScore + ` / 25` : `—`;
+      if (mockHelperEl) {
+        if (appState.mockBestScore === null) {
+          mockHelperEl.textContent = `Target: 20 / 25 (80%) in 45 min`;
+        } else {
+          mockHelperEl.textContent = appState.mockBestScore >= 20 ? `Pass benchmark achieved (${Math.round((appState.mockBestScore / 25) * 100)}%)` : `Below 20/25 benchmark — review weak tiers`;
+        }
+      }
+
+      const knownCount = Object.keys(appState.knownCards).filter(function (k) { return appState.knownCards[k]; }).length;
+      const cardsEl = document.getElementById(`kpi-cards-known`);
+      if (cardsEl) cardsEl.textContent = knownCount + ` / ` + FLASHCARDS.length;
+    }
+
+    /* =========================================================================
+       VIEW 1: TIER QUIZZES
+    ========================================================================= */
+    function getFilteredQuizQuestions() {
+      return PRACTICE_QUIZ.filter(function (q) {
+        if (appState.priorityOnly) return Boolean(q.priority);
+        return q.tier === appState.activeQuizTier;
+      });
+    }
+
+    function renderQuizTierButtons() {
+      const container = document.getElementById(`quiz-tier-buttons`);
+      if (!container) return;
+      container.innerHTML = STUDY_TIERS.map(function (t) {
+        const tierQs = PRACTICE_QUIZ.filter(function (q) { return q.tier === t.id; });
+        const correctCount = tierQs.filter(function (q) { return appState.quizAnswers[q.id] === q.correctIndex; }).length;
+        const activeClass = (!appState.priorityOnly && appState.activeQuizTier === t.id) ? `is-active` : ``;
+        return `<button type="button" class="tier-btn ${activeClass}" onclick="selectQuizTier(${t.id})">
+          <span class="tier-btn-meta">${t.short} · ${correctCount}/${tierQs.length} Mastered</span>
+          <span class="tier-btn-title">${t.name}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function selectQuizTier(tierId) {
+      appState.priorityOnly = false;
+      appState.activeQuizTier = tierId;
+      appState.quizIndex = 0;
+      const pBtn = document.getElementById(`priority-filter-btn`);
+      if (pBtn) pBtn.classList.remove(`btn-primary`);
+      if (pBtn) pBtn.classList.add(`btn-secondary`);
+      renderQuizView();
+      persistState();
+    }
+
+    function togglePriorityOnly() {
+      appState.priorityOnly = !appState.priorityOnly;
+      appState.quizIndex = 0;
+      const pBtn = document.getElementById(`priority-filter-btn`);
+      if (pBtn) {
+        pBtn.classList.toggle(`btn-primary`, appState.priorityOnly);
+        pBtn.classList.toggle(`btn-secondary`, !appState.priorityOnly);
+      }
+      renderQuizView();
+      persistState();
+    }
+
+    function renderQuizView() {
+      renderQuizTierButtons();
+      const list = getFilteredQuizQuestions();
+      if (list.length === 0) return;
+      if (appState.quizIndex >= list.length) appState.quizIndex = 0;
+      if (appState.quizIndex < 0) appState.quizIndex = 0;
+
+      const q = list[appState.quizIndex];
+      const tierMeta = STUDY_TIERS.find(function (t) { return t.id === q.tier; });
+
+      const counterEl = document.getElementById(`quiz-q-counter`);
+      const tierTagEl = document.getElementById(`quiz-q-tier-tag`);
+      const prioTagEl = document.getElementById(`quiz-q-priority-tag`);
+      const topicEl = document.getElementById(`quiz-q-topic`);
+      const textEl = document.getElementById(`quiz-q-text`);
+      const summaryEl = document.getElementById(`quiz-tier-summary`);
+
+      if (counterEl) counterEl.textContent = `Question ` + (appState.quizIndex + 1) + ` of ` + list.length;
+      if (tierTagEl) tierTagEl.textContent = tierMeta ? tierMeta.short : `Tier`;
+      if (prioTagEl) {
+        if (q.priority) {
+          prioTagEl.style.display = `inline-flex`;
+          prioTagEl.textContent = q.priority;
+        } else {
+          prioTagEl.style.display = `none`;
+        }
+      }
+      if (topicEl) topicEl.textContent = q.topic;
+      if (textEl) textEl.textContent = q.question;
+      if (summaryEl) {
+        summaryEl.textContent = appState.priorityOnly
+          ? `Drilling priority exam questions and discrepancy traps flagged across all 5 study tiers.`
+          : (tierMeta ? tierMeta.desc : ``);
+      }
+
+      const chosen = appState.quizAnswers[q.id];
+      const hasAnswered = typeof chosen === `number`;
+      const letters = [`A`, `B`, `C`, `D`];
+      const optsEl = document.getElementById(`quiz-options-list`);
+      if (optsEl) {
+        optsEl.innerHTML = q.options.map(function (opt, idx) {
+          let cls = ``;
+          if (hasAnswered) {
+            if (idx === q.correctIndex) cls = `is-correct`;
+            else if (idx === chosen) cls = `is-wrong`;
+          }
+          return `<button type="button" class="option-btn ${cls}" onclick="answerQuizQuestion('${q.id}', ${idx})">
+            <span class="option-key">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      const fbEl = document.getElementById(`quiz-feedback-box`);
+      if (fbEl) {
+        if (hasAnswered) {
+          const isRight = chosen === q.correctIndex;
+          fbEl.style.display = `grid`;
+          fbEl.className = `notice-strip ` + (isRight ? `is-success` : `is-error`);
+          fbEl.innerHTML = `<span class="mono-label">${isRight ? `Correct` : `Incorrect — Answer is ` + letters[q.correctIndex]}</span>
+            <span>${q.explanation}</span>`;
+        } else {
+          fbEl.style.display = `none`;
+        }
+      }
+
+      /* Sidebar dots */
+      const dotGrid = document.getElementById(`quiz-dot-grid`);
+      if (dotGrid) {
+        let correctInSet = 0;
+        let answeredInSet = 0;
+        dotGrid.innerHTML = list.map(function (item, i) {
+          const ans = appState.quizAnswers[item.id];
+          let dCls = ``;
+          if (i === appState.quizIndex) dCls += ` is-current`;
+          if (typeof ans === `number`) {
+            answeredInSet++;
+            if (ans === item.correctIndex) { dCls += ` is-correct`; correctInSet++; }
+            else { dCls += ` is-wrong`; }
+          }
+          return `<button type="button" class="q-dot ${dCls}" onclick="jumpQuizQuestion(${i})" aria-label="Go to question ${i + 1}">${i + 1}</button>`;
+        }).join(``);
+
+        const accEl = document.getElementById(`quiz-tier-accuracy`);
+        if (accEl) accEl.textContent = answeredInSet > 0 ? Math.round((correctInSet / answeredInSet) * 100) + `% Accuracy` : `Not Started`;
+      }
+
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      if (prevBtn) prevBtn.disabled = appState.quizIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.quizIndex >= list.length - 1;
+
+      updateKPIStrip();
+    }
+
+    function answerQuizQuestion(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuizView();
+      persistState();
+    }
+
+    function stepQuizQuestion(delta) {
+      const list = getFilteredQuizQuestions();
+      appState.quizIndex = Math.max(0, Math.min(list.length - 1, appState.quizIndex + delta));
+      renderQuizView();
+      persistState();
+    }
+
+    function jumpQuizQuestion(idx) {
+      appState.quizIndex = idx;
+      renderQuizView();
+      persistState();
+    }
+
+    function resetCurrentTierQuiz() {
+      const list = getFilteredQuizQuestions();
+      list.forEach(function (q) { delete appState.quizAnswers[q.id]; });
+      appState.quizIndex = 0;
+      renderQuizView();
+      persistState();
+    }
+
+    /* =========================================================================
+       VIEW 2: 25-QUESTION MOCK EXAM
+    ========================================================================= */
+    function formatTimeMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, `0`) + `:` + String(s).padStart(2, `0`);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById(`mock-timer-display`);
+      if (el) el.textContent = formatTimeMMSS(appState.mockSecondsLeft);
+    }
+
+    function toggleMockTimer() {
+      const btn = document.getElementById(`mock-timer-toggle`);
+      if (mockTimerRunning) {
+        clearInterval(mockTimerInterval);
+        mockTimerRunning = false;
+        if (btn) btn.innerHTML = `<i class="ti ti-player-play" aria-hidden="true"></i><span>Resume Timer</span>`;
+      } else {
+        if (appState.mockSubmitted) return;
+        mockTimerRunning = true;
+        if (btn) btn.innerHTML = `<i class="ti ti-player-pause" aria-hidden="true"></i><span>Pause Timer</span>`;
+        mockTimerInterval = setInterval(function () {
+          if (appState.mockSecondsLeft > 0) {
+            appState.mockSecondsLeft--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(mockTimerInterval);
+            mockTimerRunning = false;
+            submitMockExam();
+          }
+        }, 1000);
+      }
+    }
+
+    function renderMockExam() {
+      updateTimerDisplay();
+      const q = MOCK_EXAM_QUESTIONS[appState.mockIndex];
+      const tierMeta = STUDY_TIERS.find(function (t) { return t.id === q.tier; });
+      const counterEl = document.getElementById(`mock-q-counter`);
+      const tierEl = document.getElementById(`mock-q-tier-tag`);
+      const textEl = document.getElementById(`mock-q-text`);
+      const flagBtn = document.getElementById(`mock-flag-btn`);
+
+      if (counterEl) counterEl.textContent = `Mock Q` + (appState.mockIndex + 1) + ` of 25`;
+      if (tierEl) tierEl.textContent = tierMeta ? tierMeta.short + `: ` + tierMeta.name : `Tier`;
+      if (textEl) textEl.textContent = q.question;
+      if (flagBtn) {
+        const flagged = Boolean(appState.mockFlags[q.id]);
+        flagBtn.innerHTML = `<i class="ti ${flagged ? `ti-bookmark-filled` : `ti-bookmark`}" aria-hidden="true"></i><span>${flagged ? `Flagged` : `Flag for Review`}</span>`;
+      }
+
+      const chosen = appState.mockAnswers[q.id];
+      const letters = [`A`, `B`, `C`, `D`];
+      const optsEl = document.getElementById(`mock-options-list`);
+      if (optsEl) {
+        optsEl.innerHTML = q.options.map(function (opt, idx) {
+          let cls = ``;
+          if (appState.mockSubmitted) {
+            if (idx === q.correctIndex) cls = `is-correct`;
+            else if (idx === chosen) cls = `is-wrong`;
+          } else if (idx === chosen) {
+            cls = `is-selected`;
+          }
+          return `<button type="button" class="option-btn ${cls}" ${appState.mockSubmitted ? `disabled` : ``} onclick="selectMockOption('${q.id}', ${idx})">
+            <span class="option-key">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      const revEl = document.getElementById(`mock-review-feedback`);
+      if (revEl) {
+        if (appState.mockSubmitted) {
+          const isRight = chosen === q.correctIndex;
+          revEl.style.display = `grid`;
+          revEl.className = `notice-strip ` + (isRight ? `is-success` : `is-error`);
+          revEl.innerHTML = `<span class="mono-label">${isRight ? `Correct` : `Answer: ` + letters[q.correctIndex]}</span>
+            <span>${q.explanation}</span>`;
+        } else {
+          revEl.style.display = `none`;
+        }
+      }
+
+      const dotGrid = document.getElementById(`mock-dot-grid`);
+      let answeredCount = 0;
+      let scoreCount = 0;
+      if (dotGrid) {
+        dotGrid.innerHTML = MOCK_EXAM_QUESTIONS.map(function (item, idx) {
+          const ans = appState.mockAnswers[item.id];
+          const hasAns = typeof ans === `number`;
+          if (hasAns) answeredCount++;
+          if (hasAns && ans === item.correctIndex) scoreCount++;
+          let cls = ``;
+          if (idx === appState.mockIndex) cls += ` is-current`;
+          if (appState.mockFlags[item.id]) cls += ` is-flagged`;
+          if (appState.mockSubmitted) {
+            cls += (hasAns && ans === item.correctIndex) ? ` is-correct` : ` is-wrong`;
+          } else if (hasAns) {
+            cls += ` is-answered`;
+          }
+          return `<button type="button" class="q-dot ${cls}" onclick="jumpMockQuestion(${idx})">${idx + 1}</button>`;
+        }).join(``);
+      }
+
+      const ansEl = document.getElementById(`mock-answered-count`);
+      if (ansEl) ansEl.textContent = answeredCount + ` / 25 Answered`;
+
+      const resBanner = document.getElementById(`mock-results-banner`);
+      if (resBanner) {
+        if (appState.mockSubmitted) {
+          const pass = scoreCount >= 20;
+          resBanner.style.display = `grid`;
+          resBanner.className = `notice-strip ` + (pass ? `is-success` : `is-warning`);
+          resBanner.innerHTML = `<span class="mono-label">Mock Exam Graded — ${scoreCount} / 25 (${Math.round((scoreCount / 25) * 100)}%)</span>
+            <span>${pass ? `Pass target (20/25) met. Review any red items in the 25-question grid below.` : `Below the 20/25 target. Click any numbered red tile in the 25-question grid to review the solution.`}</span>`;
+        } else {
+          resBanner.style.display = `none`;
+        }
+      }
+
+      const prevBtn = document.getElementById(`mock-prev-btn`);
+      const nextBtn = document.getElementById(`mock-next-btn`);
+      if (prevBtn) prevBtn.disabled = appState.mockIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.mockIndex >= 24;
+
+      updateKPIStrip();
+    }
+
+    function selectMockOption(qId, idx) {
+      if (appState.mockSubmitted) return;
+      appState.mockAnswers[qId] = idx;
+      renderMockExam();
+      persistState();
+    }
+
+    function toggleMockFlag() {
+      const q = MOCK_EXAM_QUESTIONS[appState.mockIndex];
+      appState.mockFlags[q.id] = !appState.mockFlags[q.id];
+      renderMockExam();
+      persistState();
+    }
+
+    function stepMockQuestion(delta) {
+      appState.mockIndex = Math.max(0, Math.min(24, appState.mockIndex + delta));
+      renderMockExam();
+      persistState();
+    }
+
+    function jumpMockQuestion(idx) {
+      appState.mockIndex = idx;
+      renderMockExam();
+      persistState();
+    }
+
+    function submitMockExam() {
+      clearInterval(mockTimerInterval);
+      mockTimerRunning = false;
+      appState.mockSubmitted = true;
+      let score = 0;
+      MOCK_EXAM_QUESTIONS.forEach(function (q) {
+        if (appState.mockAnswers[q.id] === q.correctIndex) score++;
+      });
+      if (appState.mockBestScore === null || score > appState.mockBestScore) {
+        appState.mockBestScore = score;
+      }
+      const tBtn = document.getElementById(`mock-timer-toggle`);
+      if (tBtn) tBtn.innerHTML = `<i class="ti ti-player-play" aria-hidden="true"></i><span>Start Timer</span>`;
+      renderMockExam();
+      persistState();
+    }
+
+    function retakeMockExam(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Retake`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Retake Mock Exam`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Retake Mock Exam`;
+      }
+      clearInterval(mockTimerInterval);
+      mockTimerRunning = false;
+      appState.mockAnswers = {};
+      appState.mockFlags = {};
+      appState.mockSubmitted = false;
+      appState.mockIndex = 0;
+      appState.mockSecondsLeft = 2700;
+      renderMockExam();
+      persistState();
+    }
+
+    /* =========================================================================
+       VIEW 3: FLASHCARD STUDY DECKS
+    ========================================================================= */
+    function getFilteredFlashcards() {
+      const qEl = document.getElementById(`flashcard-search`);
+      const fEl = document.getElementById(`flashcard-tier-filter`);
+      const query = qEl ? qEl.value.trim().toLowerCase() : ``;
+      const filter = fEl ? fEl.value : `all`;
+
+      const ordered = appState.deckOrder.map(function (id) {
+        return FLASHCARDS.find(function (c) { return c.id === id; });
+      }).filter(Boolean);
+
+      return ordered.filter(function (c) {
+        if (filter === `unmastered` && appState.knownCards[c.id]) return false;
+        if (filter !== `all` && filter !== `unmastered` && String(c.tier) !== filter) return false;
+        if (!query) return true;
+        return c.q.toLowerCase().includes(query) || c.a.toLowerCase().includes(query) || (c.priority && c.priority.toLowerCase().includes(query));
+      });
+    }
+
+    function filterFlashcards() {
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+      renderFlashcards();
+    }
+
+    function shuffleFlashcards() {
+      const arr = appState.deckOrder.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      appState.deckOrder = arr;
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function renderFlashcards() {
+      const cards = getFilteredFlashcards();
+      const cardBox = document.getElementById(`flashcard-card`);
+      const promptEl = document.getElementById(`fc-content-area`);
+      const tierEl = document.getElementById(`fc-tier-tag`);
+      const prioEl = document.getElementById(`fc-priority-tag`);
+      const sideEl = document.getElementById(`fc-side-label`);
+      const cntEl = document.getElementById(`fc-counter`);
+      const statEl = document.getElementById(`fc-status-text`);
+      const listEl = document.getElementById(`fc-index-list`);
+      const sumEl = document.getElementById(`fc-known-summary`);
+
+      const totalKnown = Object.keys(appState.knownCards).filter(function (k) { return appState.knownCards[k]; }).length;
+      if (sumEl) sumEl.textContent = totalKnown + ` / ` + FLASHCARDS.length + ` Known`;
+
+      if (cards.length === 0) {
+        if (promptEl) promptEl.innerHTML = `<div class="flashcard-prompt">No flashcards match this filter.</div><p style="color: var(--on-surface-variant); margin-top: var(--space-sm);">Clear your search query or select All 5 Tiers.</p>`;
+        if (cntEl) cntEl.textContent = `0 cards`;
+        if (listEl) listEl.innerHTML = ``;
+        return;
+      }
+
+      if (appState.flashcardIndex >= cards.length) appState.flashcardIndex = 0;
+      if (appState.flashcardIndex < 0) appState.flashcardIndex = 0;
+
+      const c = cards[appState.flashcardIndex];
+      const tierMeta = STUDY_TIERS.find(function (t) { return t.id === c.tier; });
+      const isKnown = Boolean(appState.knownCards[c.id]);
+
+      if (cardBox) cardBox.classList.toggle(`is-flipped`, appState.flashcardFlipped);
+      if (tierEl) tierEl.textContent = tierMeta ? tierMeta.short : `Tier`;
+      if (prioEl) {
+        if (c.priority) {
+          prioEl.style.display = `inline-flex`;
+          prioEl.textContent = c.priority;
+        } else {
+          prioEl.style.display = `none`;
+        }
+      }
+      if (sideEl) sideEl.textContent = appState.flashcardFlipped ? `Back — Exam Answer` : `Front — Question / Prompt`;
+      if (cntEl) cntEl.textContent = `Card ` + (appState.flashcardIndex + 1) + ` of ` + cards.length;
+      if (statEl) statEl.textContent = (isKnown ? `Marked Known · ` : `Still Learning · `) + `Tap card to flip`;
+
+      if (promptEl) {
+        if (appState.flashcardFlipped) {
+          const formatted = c.a.split(`\n`).map(function (line) {
+            return `<p style="margin: 0 0 var(--space-xs) 0;">${line}</p>`;
+          }).join(``);
+          promptEl.innerHTML = `<div class="flashcard-answer">${formatted}</div>`;
+        } else {
+          promptEl.innerHTML = `<div class="flashcard-prompt">${c.q}</div>`;
+        }
+      }
+
+      if (listEl) {
+        listEl.innerHTML = cards.map(function (item, idx) {
+          const active = idx === appState.flashcardIndex;
+          const known = Boolean(appState.knownCards[item.id]);
+          return `<button type="button" class="option-btn" style="min-height:40px; padding: var(--space-xs) var(--space-sm); font-size:0.8125rem; ${active ? `border-left: 3px solid var(--primary); background: var(--primary-container);` : ``}" onclick="jumpFlashcard(${idx})">
+            <span class="option-key" style="min-width:20px;">${known ? `✓` : (idx + 1)}</span>
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.q}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      updateKPIStrip();
+    }
+
+    function flipFlashcard() {
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      renderFlashcards();
+    }
+
+    function handleCardKey(evt) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function stepFlashcard(delta) {
+      const cards = getFilteredFlashcards();
+      if (cards.length === 0) return;
+      appState.flashcardIndex = (appState.flashcardIndex + delta + cards.length) % cards.length;
+      appState.flashcardFlipped = false;
+      renderFlashcards();
+    }
+
+    function jumpFlashcard(idx) {
+      appState.flashcardIndex = idx;
+      appState.flashcardFlipped = false;
+      renderFlashcards();
+    }
+
+    function markFlashcard(known) {
+      const cards = getFilteredFlashcards();
+      if (cards.length === 0) return;
+      const c = cards[appState.flashcardIndex];
+      appState.knownCards[c.id] = known;
+      stepFlashcard(1);
+      persistState();
+    }
+
+    /* =========================================================================
+       VIEW 4: CODE LIMITS & EXAM TRAPS
+    ========================================================================= */
+    function renderReferenceTables() {
+      const searchEl = document.getElementById(`ref-search`);
+      const catEl = document.getElementById(`ref-category`);
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `all`;
+
+      const limitsBody = document.getElementById(`ref-limits-tbody`);
+      if (limitsBody) {
+        const filtered = CODE_LIMITS.filter(function (r) {
+          if (cat !== `all` && r.cat !== cat) return false;
+          if (!q) return true;
+          return r.cat.toLowerCase().includes(q) || r.item.toLowerCase().includes(q) || r.val.toLowerCase().includes(q) || r.note.toLowerCase().includes(q);
+        });
+        limitsBody.innerHTML = filtered.length === 0
+          ? `<tr><td colspan="4" style="color: var(--on-surface-variant);">No numerical limits match your search query.</td></tr>`
+          : filtered.map(function (r) {
+              return `<tr>
+                <td><span class="tag tag-neutral">${r.cat}</span></td>
+                <td><strong>${r.item}</strong></td>
+                <td class="mono-num">${r.val}</td>
+                <td style="color: var(--on-surface-variant);">${r.note}</td>
+              </tr>`;
+            }).join(``);
+      }
+
+      const trapsBody = document.getElementById(`ref-traps-tbody`);
+      if (trapsBody) {
+        const filteredTraps = EXAM_TRAPS.filter(function (t) {
+          if (!q) return true;
+          return t.topic.toLowerCase().includes(q) || t.notes.toLowerCase().includes(q) || t.std.toLowerCase().includes(q) || t.guide.toLowerCase().includes(q);
+        });
+        trapsBody.innerHTML = filteredTraps.length === 0
+          ? `<tr><td colspan="4" style="color: var(--on-surface-variant);">No discrepancies match your search query.</td></tr>`
+          : filteredTraps.map(function (t) {
+              return `<tr>
+                <td><strong>${t.topic}</strong></td>
+                <td class="mono-num">${t.notes}</td>
+                <td class="mono-num" style="color: var(--positive);">${t.std}</td>
+                <td style="color: var(--on-surface-variant);">${t.guide}</td>
+              </tr>`;
+            }).join(``);
+      }
+    }
+
+    /* =========================================================================
+       VIEW 5: FORMULA CALCULATORS
+    ========================================================================= */
+    function switchCalc(calcId) {
+      appState.activeCalc = calcId;
+      const ids = [`concrete`, `piles`, `earth`, `beam`, `estimate`];
+      ids.forEach(function (id) {
+        const panel = document.getElementById(`calc-panel-` + id);
+        const tab = document.getElementById(`calc-tab-` + id);
+        if (panel) panel.style.display = id === calcId ? `grid` : `none`;
+        if (tab) {
+          tab.classList.toggle(`btn-primary`, id === calcId);
+          tab.classList.toggle(`btn-secondary`, id !== calcId);
+        }
+      });
+      persistState();
+    }
+
+    function valNum(id, fallback) {
+      const el = document.getElementById(id);
+      if (!el) return fallback;
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) ? v : fallback;
+    }
+
+    /* Calc 1: Concrete */
+    function loadConcretePreset(key) {
+      const modeEl = document.getElementById(`conc-mode`);
+      const gEl = document.getElementById(`conc-grade`);
+      const r1 = document.getElementById(`conc-r1`);
+      const r2 = document.getElementById(`conc-r2`);
+      const r3 = document.getElementById(`conc-r3`);
+      const r4 = document.getElementById(`conc-r4`);
+      if (!modeEl || !gEl || !r1 || !r2 || !r3 || !r4) return;
+      if (key === `exA`) {
+        modeEl.value = `cylinder`; gEl.value = 30; r1.value = 22.5; r2.value = 27; r3.value = 30;
+      } else if (key === `exB`) {
+        modeEl.value = `cube`; gEl.value = 30; r1.value = 25; r2.value = 28; r3.value = 35; r4.value = 40;
+      } else if (key === `mock17`) {
+        modeEl.value = `cube`; gEl.value = 35; r1.value = 38; r2.value = 41; r3.value = 44; r4.value = 47;
+      }
+      updateConcreteCalc();
+    }
+
+    function updateConcreteCalc() {
+      const modeEl = document.getElementById(`conc-mode`);
+      const r4Wrap = document.getElementById(`conc-r4-wrap`);
+      const outEl = document.getElementById(`conc-outputs`);
+      if (!modeEl || !outEl) return;
+      const mode = modeEl.value;
+      if (r4Wrap) r4Wrap.style.display = mode === `cube` ? `grid` : `none`;
+
+      const fc = Math.max(10, valNum(`conc-grade`, 30));
+      const r1 = valNum(`conc-r1`, 25);
+      const r2 = valNum(`conc-r2`, 28);
+      const r3 = valNum(`conc-r3`, 35);
+      const r4 = valNum(`conc-r4`, 40);
+      const defl = Math.max(0.1, valNum(`conc-defl`, 12));
+      const rec = Math.max(0, valNum(`conc-rec`, 8));
+
+      const fm = fc + 1.64 * 6.1;
+      const recPct = (rec / defl) * 100;
+      const slabPass = recPct > 75;
+
+      let verdictHtml = ``;
+      let detailsHtml = ``;
+
+      if (mode === `cube`) {
+        const mean = (r1 + r2 + r3 + r4) / 4;
+        const p1 = (r1 + r2) / 2;
+        const p2 = (r3 + r4) / 2;
+        const minSingle = Math.min(r1, r2, r3, r4);
+
+        const dmMeanPass = mean >= (fc + 2);
+        const dmPairPass = p1 >= (fc - 3) && p2 >= (fc - 3);
+        const dmPass = dmMeanPass && dmPairPass;
+
+        const bsPass = mean >= (fc + 3) && minSingle >= (fc - 3);
+        const cylEq = mean * 0.8;
+
+        verdictHtml = `<div class="notice-strip ${dmPass ? `is-success` : `is-error`}">
+          <span class="mono-label">DM Notes Cube Verdict: ${dmPass ? `ACCEPT` : `REJECT`}</span>
+          <span>Mean = <strong>${mean.toFixed(2)}</strong> (req ≥ ${(fc + 2).toFixed(1)}) · Pair 1 = <strong>${p1.toFixed(1)}</strong>, Pair 2 = <strong>${p2.toFixed(1)}</strong> (req ≥ ${(fc - 3).toFixed(1)}).</span>
+          <span style="font-size:0.875rem; color: var(--on-surface-variant);">BS Standard Check (mean ≥ Fc+3, any single ≥ Fc−3): <strong>${bsPass ? `PASS` : `FAIL`}</strong> (min single = ${minSingle.toFixed(1)}).</span>
+        </div>`;
+
+        detailsHtml = `<div class="output-kpi-row">
+          <div class="output-tile">
+            <span class="mono-label">Target Mean (Fm)</span>
+            <span class="kpi-value">${fm.toFixed(1)} N/mm²</span>
+            <span class="kpi-helper">${fc} + 1.64 × 6.1</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Equiv. Cylinder</span>
+            <span class="kpi-value">${cylEq.toFixed(1)} N/mm²</span>
+            <span class="kpi-helper">0.8 × mean cube</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Slab Recovery</span>
+            <span class="kpi-value">${recPct.toFixed(1)}%</span>
+            <span class="kpi-helper">${slabPass ? `Pass (> 75%)` : `Fail (< 75% — retest)`}</span>
+          </div>
+        </div>`;
+      } else {
+        const mean = (r1 + r2 + r3) / 3;
+        const minCyl = Math.min(r1, r2, r3);
+        const reqMean = 0.85 * fc;
+        const reqMin = 0.75 * fc;
+        const pass = mean >= reqMean && minCyl >= reqMin;
+
+        verdictHtml = `<div class="notice-strip ${pass ? `is-success` : `is-error`}">
+          <span class="mono-label">DM Notes Cylinder Verdict: ${pass ? `ACCEPT` : `REJECT`}</span>
+          <span>Average = <strong>${mean.toFixed(2)}</strong> (req ≥ 0.85×${fc} = ${reqMean.toFixed(2)}) · Lowest = <strong>${minCyl.toFixed(1)}</strong> (req ≥ 0.75×${fc} = ${reqMin.toFixed(2)}).</span>
+          <span style="font-size:0.875rem; color: var(--on-surface-variant);">Verify Flag: 85% / 75% limits are standard BS/ACI rules for drilled cores rather than cast cylinders.</span>
+        </div>`;
+
+        detailsHtml = `<div class="output-kpi-row">
+          <div class="output-tile">
+            <span class="mono-label">Target Mean (Fm)</span>
+            <span class="kpi-value">${fm.toFixed(1)} N/mm²</span>
+            <span class="kpi-helper">${fc} + 1.64 × 6.1</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Equiv. Cube</span>
+            <span class="kpi-value">${(mean / 0.8).toFixed(1)} N/mm²</span>
+            <span class="kpi-helper">mean ÷ 0.8</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Slab Recovery</span>
+            <span class="kpi-value">${recPct.toFixed(1)}%</span>
+            <span class="kpi-helper">${slabPass ? `Pass (> 75%)` : `Fail (< 75% — retest)`}</span>
+          </div>
+        </div>`;
+      }
+
+      outEl.innerHTML = verdictHtml + detailsHtml;
+    }
+
+    /* Calc 2: Piles */
+    function loadPilePreset(n, len, dia, type, load) {
+      document.getElementById(`pile-count`).value = n;
+      document.getElementById(`pile-len`).value = len;
+      document.getElementById(`pile-dia`).value = dia;
+      document.getElementById(`pile-type`).value = type;
+      document.getElementById(`pile-load`).value = load;
+      updatePileCalc();
+    }
+
+    function updatePileCalc() {
+      const outEl = document.getElementById(`pile-outputs`);
+      if (!outEl) return;
+      const n = Math.max(1, Math.round(valNum(`pile-count`, 400)));
+      const len = Math.max(1, valNum(`pile-len`, 35));
+      const diaMm = Math.max(200, valNum(`pile-dia`, 800));
+      const diaM = diaMm / 1000;
+      const type = document.getElementById(`pile-type`).value;
+      const pLoad = Math.max(10, valNum(`pile-load`, 240));
+      const devCm = Math.max(0, valNum(`pile-dev`, 5));
+
+      const staticCnt = Math.max(1, Math.round(n * 0.01));
+      const dynCnt = Math.max(1, Math.round(n * 0.05));
+      const integCnt = n;
+      const sonicCnt = len > 30 ? n : 0;
+
+      const maxTestLoad = 1.5 * pLoad;
+      const minSpacingM = type === `friction` ? Math.max(1.0, 3 * diaM) : Math.max(0.75, 2 * diaM);
+      const maxSpacingM = type === `friction` ? 5 * diaM : 2.5 * diaM;
+      const penMinM = 2 * diaM;
+      const penMaxM = 4 * diaM;
+      const capDepthM = 2 * diaM;
+      const pileAreaMm2 = Math.PI * Math.pow(diaMm / 2, 2);
+      const minSteelMm2 = 0.008 * pileAreaMm2;
+      const devOk = devCm <= 7;
+
+      outEl.innerHTML = `
+        <div class="notice-strip ${devOk ? `is-success` : `is-error`}">
+          <span class="mono-label">Position &amp; Test Readiness: ${devOk ? `Within 7 cm Tolerance` : `Deviation > 7 cm — Redesign Pile Cap`}</span>
+          <span>Surveyed deviation = <strong>${devCm.toFixed(1)} cm</strong>. ${type === `friction` ? `Friction piles must wait 28 days before static testing.` : `End-bearing pile spacing 2Φ–2.5Φ (≥ 0.75 m).`}</span>
+        </div>
+        <div class="output-kpi-row">
+          <div class="output-tile">
+            <span class="mono-label">Static Tests (1%)</span>
+            <span class="kpi-value">${staticCnt}</span>
+            <span class="kpi-helper">23 hrs @ ${maxTestLoad.toFixed(0)} t (1.5P)</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Dynamic Tests (5%)</span>
+            <span class="kpi-value">${dynCnt}</span>
+            <span class="kpi-helper">Integrity: ${integCnt} (100%)</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Sonic Tests (>30m)</span>
+            <span class="kpi-value">${sonicCnt}</span>
+            <span class="kpi-helper">${len > 30 ? `L = ${len}m > 30m required` : `L = ${len}m ≤ 30m not triggered`}</span>
+          </div>
+        </div>
+        <div class="output-kpi-row">
+          <div class="output-tile">
+            <span class="mono-label">Min–Max Spacing</span>
+            <span class="kpi-value">${minSpacingM.toFixed(2)}–${maxSpacingM.toFixed(2)} m</span>
+            <span class="kpi-helper">Bearing pen: ${penMinM.toFixed(2)}–${penMaxM.toFixed(2)} m</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Cap Depth (≈2Φ)</span>
+            <span class="kpi-value">${capDepthM.toFixed(2)} m</span>
+            <span class="kpi-helper">Min bar projection: 60 cm</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Min Steel (0.8%)</span>
+            <span class="kpi-value">${Math.round(minSteelMm2)} mm²</span>
+            <span class="kpi-helper">e.g. ${Math.ceil(minSteelMm2 / 314.16)} × T20 bars</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Calc 3: Lateral Earth Pressure */
+    function loadEarthPreset(l, g, phi, q) {
+      document.getElementById(`earth-l`).value = l;
+      document.getElementById(`earth-gamma`).value = g;
+      document.getElementById(`earth-phi`).value = phi;
+      document.getElementById(`earth-q`).value = q;
+      updateEarthCalc();
+    }
+
+    function updateEarthCalc() {
+      const outEl = document.getElementById(`earth-outputs`);
+      if (!outEl) return;
+      const L = Math.max(0.5, valNum(`earth-l`, 6));
+      const gamma = Math.max(1, valNum(`earth-gamma`, 1.8));
+      const phi = Math.min(45, Math.max(10, valNum(`earth-phi`, 30)));
+      const q = Math.max(0, valNum(`earth-q`, 1));
+
+      const rad = (phi * Math.PI) / 180;
+      const ka = (1 - Math.sin(rad)) / (1 + Math.sin(rad));
+      const kp = 1 / ka;
+
+      const fSoil = 0.5 * gamma * L * L * ka; /* t per m run */
+      const fSurNotes = 1 * L * q; /* Notes formula omits Ka */
+      const fSurStd = q * L * ka; /* Standard Rankine */
+
+      const totalNotes = fSoil + fSurNotes;
+      const totalStd = fSoil + fSurStd;
+      const mBaseNotes = fSoil * (L / 3) + fSurNotes * (L / 2);
+      const mBaseStd = fSoil * (L / 3) + fSurStd * (L / 2);
+
+      outEl.innerHTML = `
+        <div class="output-kpi-row">
+          <div class="output-tile">
+            <span class="mono-label">Rankine Ka / Kp</span>
+            <span class="kpi-value">${ka.toFixed(3)} / ${kp.toFixed(2)}</span>
+            <span class="kpi-helper">φ = ${phi}° (Active / Passive)</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Soil Force F* (at L/3)</span>
+            <span class="kpi-value">${fSoil.toFixed(2)} t/m</span>
+            <span class="kpi-helper">½ × ${gamma} × ${L}² × ${ka.toFixed(3)}</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Total (Std vs. Notes)</span>
+            <span class="kpi-value">${totalStd.toFixed(2)} vs ${totalNotes.toFixed(2)} t/m</span>
+            <span class="kpi-helper">Base M: ${mBaseStd.toFixed(1)} vs ${mBaseNotes.toFixed(1)} t·m/m</span>
+          </div>
+        </div>
+        <div class="svg-diagram-box">
+          <span class="mono-label">Lateral Pressure Block (per m run of shoring wall)</span>
+          <svg viewBox="0 0 420 175" aria-label="Shoring wall lateral pressure diagram">
+            <rect x="65" y="18" width="14" height="135" fill="var(--on-surface)" />
+            <rect x="79" y="18" width="75" height="135" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+            <polygon points="154,18 154,153 265,153" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <line x1="20" y1="153" x2="310" y2="153" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="86" y="88" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface)">F_q (${fSurStd.toFixed(1)} t/m)</text>
+            <text x="164" y="138" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface)">F* = ${fSoil.toFixed(1)} t/m @ L/3</text>
+            <text x="275" y="145" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">L = ${L} m</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    /* Calc 4: Beam SFD & BMD */
+    function loadBeamPreset(type, l, w) {
+      document.getElementById(`beam-type`).value = type;
+      document.getElementById(`beam-l`).value = l;
+      document.getElementById(`beam-w`).value = w;
+      updateBeamCalc();
+    }
+
+    function updateBeamCalc() {
+      const outEl = document.getElementById(`beam-outputs`);
+      if (!outEl) return;
+      const type = document.getElementById(`beam-type`).value;
+      const L = Math.max(1, valNum(`beam-l`, 8));
+      const w = Math.max(0.1, valNum(`beam-w`, 2));
+
+      const stirrupL4 = L / 4;
+      const stirrupL3 = L / 3;
+
+      let kpiHtml = ``;
+      let svgHtml = ``;
+
+      if (type === `simple`) {
+        const r = (w * L) / 2;
+        const mMax = (w * L * L) / 8;
+        kpiHtml = `
+          <div class="output-kpi-row">
+            <div class="output-tile">
+              <span class="mono-label">Support Reactions</span>
+              <span class="kpi-value">${r.toFixed(2)} t each</span>
+              <span class="kpi-helper">R = wL / 2</span>
+            </div>
+            <div class="output-tile">
+              <span class="mono-label">Max Sagging BM</span>
+              <span class="kpi-value">${mMax.toFixed(2)} t·m</span>
+              <span class="kpi-helper">wL² / 8 at mid-span</span>
+            </div>
+            <div class="output-tile">
+              <span class="mono-label">Seismic Stirrup Zone</span>
+              <span class="kpi-value">${stirrupL4.toFixed(2)}–${stirrupL3.toFixed(2)} m</span>
+              <span class="kpi-helper">L/4 to L/3 from supports</span>
+            </div>
+          </div>`;
+
+        svgHtml = `
+          <span class="mono-label">Simply Supported SFD &amp; BMD</span>
+          <svg viewBox="0 0 420 185" aria-label="Simply supported beam shear and moment diagrams">
+            <line x1="40" y1="55" x2="380" y2="55" stroke="var(--outline)" stroke-width="1" />
+            <polygon points="40,55 40,22 210,55 380,88 380,55" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="45" y="20" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface)">+V = ${r.toFixed(1)} t</text>
+            <text x="315" y="100" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface)">−V = ${r.toFixed(1)} t</text>
+
+            <line x1="40" y1="120" x2="380" y2="120" stroke="var(--outline)" stroke-width="1" />
+            <path d="M 40 120 Q 210 198 380 120 Z" fill="var(--tertiary-container)" stroke="var(--positive)" stroke-width="1.5" />
+            <text x="155" y="176" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface)">+M_max = ${mMax.toFixed(2)} t·m</text>
+          </svg>`;
+      } else {
+        const rMid = (10 * w * L) / 8;
+        const rEnd = (3 * w * L) / 8;
+        const mHog = (w * L * L) / 8;
+        const mSag = (9 * w * L * L) / 128;
+
+        kpiHtml = `
+          <div class="output-kpi-row">
+            <div class="output-tile">
+              <span class="mono-label">Middle / End Reactions</span>
+              <span class="kpi-value">${rMid.toFixed(2)} / ${rEnd.toFixed(2)} t</span>
+              <span class="kpi-helper">10wL/8 middle; 3wL/8 end</span>
+            </div>
+            <div class="output-tile">
+              <span class="mono-label">Hogging BM (Mid Sup)</span>
+              <span class="kpi-value">−${mHog.toFixed(2)} t·m</span>
+              <span class="kpi-helper">Max +Sag ≈ +${mSag.toFixed(2)} t·m</span>
+            </div>
+            <div class="output-tile">
+              <span class="mono-label">Seismic Stirrup Zone</span>
+              <span class="kpi-value">${stirrupL4.toFixed(2)}–${stirrupL3.toFixed(2)} m</span>
+              <span class="kpi-helper">L/4 to L/3 each side</span>
+            </div>
+          </div>`;
+
+        svgHtml = `
+          <span class="mono-label">Two-Span Continuous BMD (Hogging over Interior Support)</span>
+          <svg viewBox="0 0 420 175" aria-label="Two span continuous beam bending moment diagram">
+            <line x1="30" y1="95" x2="390" y2="95" stroke="var(--outline)" stroke-width="1.5" />
+            <path d="M 30 95 Q 110 155 170 95 L 210 30 L 250 95 Q 310 155 390 95" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <circle cx="210" cy="30" r="3.5" fill="var(--error)" />
+            <text x="150" y="22" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface)">−M_hog = ${mHog.toFixed(2)} t·m</text>
+            <text x="65" y="148" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface)">+M = ${mSag.toFixed(2)} t·m</text>
+            <text x="275" y="148" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface)">+M = ${mSag.toFixed(2)} t·m</text>
+          </svg>`;
+      }
+
+      outEl.innerHTML = kpiHtml + `<div class="svg-diagram-box">${svgHtml}</div>`;
+    }
+
+    /* Calc 5: Tender Rebar & Borehole Estimator */
+    function loadEstimatePreset(slab, vol, pl, pw, rb) {
+      document.getElementById(`est-slab`).value = slab;
+      document.getElementById(`est-vol`).value = vol;
+      document.getElementById(`est-plot-l`).value = pl;
+      document.getElementById(`est-plot-w`).value = pw;
+      document.getElementById(`est-raft-b`).value = rb;
+      updateEstimateCalc();
+    }
+
+    function updateEstimateCalc() {
+      const outEl = document.getElementById(`estimate-outputs`);
+      if (!outEl) return;
+      const slab = document.getElementById(`est-slab`).value;
+      const vol = Math.max(1, valNum(`est-vol`, 300));
+      const pL = Math.max(5, valNum(`est-plot-l`, 60));
+      const pW = Math.max(5, valNum(`est-plot-w`, 40));
+      const rB = Math.max(5, valNum(`est-raft-b`, 30));
+
+      const ranges = {
+        solid: [100, 120],
+        flat: [160, 185],
+        waffle: [160, 185],
+        hurdy: [160, 185],
+        paneled: [150, 180],
+        pt: [60, 65]
+      };
+      const r = ranges[slab] || [160, 185];
+      const tLow = (vol * r[0]) / 1000;
+      const tHigh = (vol * r[1]) / 1000;
+
+      const gridX = Math.floor(pL / 20) + 1;
+      const gridY = Math.floor(pW / 20) + 1;
+      const bhGridCount = gridX * gridY;
+      const bhAreaCount = Math.ceil((pL * pW) / 300);
+      const bhDepthLow = 1.5 * rB;
+      const bhDepthHigh = 2.0 * rB;
+
+      outEl.innerHTML = `
+        <div class="output-kpi-row">
+          <div class="output-tile">
+            <span class="mono-label">Estimated Rebar Tonnage</span>
+            <span class="kpi-value">${tLow.toFixed(1)}–${tHigh.toFixed(1)} t</span>
+            <span class="kpi-helper">${r[0]}–${r[1]} kg/m³ × ${vol} m³</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Boreholes (20m Grid)</span>
+            <span class="kpi-value">${bhGridCount} BH</span>
+            <span class="kpi-helper">${gridX} × ${gridY} lines (1 per 300m² = ${bhAreaCount})</span>
+          </div>
+          <div class="output-tile">
+            <span class="mono-label">Required BH Depth</span>
+            <span class="kpi-value">${bhDepthLow.toFixed(0)}–${bhDepthHigh.toFixed(0)} m</span>
+            <span class="kpi-helper">1.5 to 2.0 × ${rB} m raft short side</span>
+          </div>
+        </div>
+        <div class="notice-strip">
+          <span class="mono-label">PM Tender Benchmark Note</span>
+          <span>PT slabs reduce ordinary rebar density to <strong>60–65 kg/m³</strong> (approx. one-third of a flat slab's 160–185 kg/m³) while requiring initial stressing cubes at 9–12 N/mm² after 16–24 hours.</span>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       EXPORT & RESET
+    ========================================================================= */
+    function exportProgressCsv() {
+      const rows = [`Type,ID,Tier,Status`];
+      PRACTICE_QUIZ.forEach(function (q) {
+        const ans = appState.quizAnswers[q.id];
+        const status = typeof ans === `number` ? (ans === q.correctIndex ? `Correct` : `Incorrect`) : `Unattempted`;
+        rows.push(`PracticeQuiz,${q.id},Tier ${q.tier},${status}`);
+      });
+      MOCK_EXAM_QUESTIONS.forEach(function (q) {
+        const ans = appState.mockAnswers[q.id];
+        const status = typeof ans === `number` ? (ans === q.correctIndex ? `Correct` : `Incorrect`) : `Unattempted`;
+        rows.push(`MockExam,${q.id},Tier ${q.tier},${status}`);
+      });
+      FLASHCARDS.forEach(function (c) {
+        rows.push(`Flashcard,${c.id},Tier ${c.tier},${appState.knownCards[c.id] ? `Known` : `Learning`}`);
+      });
+      const csv = rows.join(`\n`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: csv,
+            contentType: `text/csv`,
+            encoding: `UTF-8`,
+            filename: `dm_rak_exam_study_log.csv`
+          });
+          showGlobalBanner(`Study progress CSV exported.`, `is-success`);
+        } else {
+          showGlobalBanner(`Export prepared (${rows.length - 1} tracked study items).`, `is-success`);
+        }
+      } catch (err) {
+        showGlobalBanner(`Export failed in current preview context.`, `is-warning`);
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Click again to reset</span>`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i class="ti ti-refresh" aria-hidden="true"></i><span>Reset Progress</span>`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i class="ti ti-refresh" aria-hidden="true"></i><span>Reset Progress</span>`;
+      }
+      clearInterval(mockTimerInterval);
+      mockTimerRunning = false;
+      appState.quizAnswers = {};
+      appState.mockAnswers = {};
+      appState.mockFlags = {};
+      appState.mockSubmitted = false;
+      appState.mockBestScore = null;
+      appState.mockSecondsLeft = 2700;
+      appState.knownCards = {};
+      appState.quizIndex = 0;
+      appState.mockIndex = 0;
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+
+      renderQuizView();
+      renderMockExam();
+      renderFlashcards();
+      persistState();
+      showGlobalBanner(`All quiz scores, mock attempts, and flashcard mastery reset.`, `is-success`);
+    }
+
+    /* =========================================================================
+       BOOT & STATE HYDRATION
+    ========================================================================= */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        /* Fresh session fallback */
+      }
+
+      if (!Array.isArray(appState.deckOrder) || appState.deckOrder.length !== FLASHCARDS.length) {
+        appState.deckOrder = FLASHCARDS.map(function (c) { return c.id; });
+      }
+
+      switchView(appState.activeView || `quizzes`);
+      renderQuizView();
+      renderMockExam();
+      renderFlashcards();
+      renderReferenceTables();
+      switchCalc(appState.activeCalc || `concrete`);
+
+      updateConcreteCalc();
+      updatePileCalc();
+      updateEarthCalc();
+      updateBeamCalc();
+      updateEstimateCalc();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        /* Ignore outside host */
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
